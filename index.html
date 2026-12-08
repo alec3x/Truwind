@@ -1,26 +1,1320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Truwind</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #ffffff;
-        }
-        img {
-            max-width: 400px;
-            width: 80%;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Truwind | Alec Vardanian</title>
+<meta name="description" content="For PE firms and business leaders with a growth question. Alec Vardanian gets on board with your team, finds what is really holding growth back, and helps fix it together, so that your team levels up and scales after he leaves.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Crect width='48' height='44' rx='10' fill='%230E2841'/%3E%3Crect x='25' y='6' width='2.4' height='24' rx='1.2' fill='%23fff'/%3E%3Cpath d='M23.6 10v14h-7c-.5 0-.9-.4-.9-.9 0-2.8 1-5.4 2.8-7.6z' fill='%23fff'/%3E%3Cpath d='M28.8 9.4v15.2h7.2c.5 0 .9-.4.9-.9 0-2.8-1-5.4-2.8-7.6z' fill='%23fff'/%3E%3Cpath d='M9 29h30c.5 0 .8.3.8.8 0 2.4-.9 4.6-2.4 6.3H10.6c-1.5-1.7-2.4-3.9-2.4-6.3 0-.5.3-.8.8-.8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/*
+VOICE: a sharp, warm operator talking plainly. Short sentences, real results, no consultant jargon.
+IDEA: a calm sailing chart with real wind in it. The page is a voyage: the Truwind boat sails along one smooth wave past four ports, and the story for each port is carried in and out by the wind.
+PICTURE: white sky with long wind lines streaming across it (the way a wind map draws them), a light sea under a single sine-wave surface, the real logo boat, a dotted course that turns solid where the boat has sailed.
+COLOUR and TYPE: the logo's own colours only: navy #0E2841 and blue #156082 on white, with light blue tints. Figtree throughout.
+LAYOUT: one voyage screen (opening + four ports). One scroll is one sail: the wind lines race, the text is blown off the right edge word by word, the boat glides to the next port and the next text is blown in from the left. Each port and its text carry the same numbered tag. A scroll cue rides above the boat. Then client logos beside a story box of the same size, a short About, and a call to connect. Stacks cleanly on a phone; on very large screens the whole design is drawn larger and the column widens.
+MOTION: the sailing plays for every visitor, also where the device asks for less motion (many office PCs have that switched on); a small switch on the stage pauses all of it.
+*/
+:root{color-scheme:light;--nav:4.25rem;--H:calc(100vh - var(--nav));--pad:clamp(1rem,4vw,4rem);--col:max(82.5rem,min(62vw,100rem));
+--navy:#0E2841;--teal:#156082;--teal-d:#0F4C68;--sky:#8EC4DB;--muted:#4B5B6B;--line:#D8E3EA;--tint:#EDF4F8;--soft:#B8C7D6;
+--f:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@supports (height:100svh){:root{--H:calc(100svh - var(--nav))}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--nav);font-size:clamp(16px,min(6.4px + .5vw,2vh),24px)}
+body{margin:0;font:1.0625rem/1.55 var(--f);color:var(--navy);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+img{max-width:100%}
+.wrap{max-width:var(--col);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:.0625rem;height:.0625rem;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:.1875rem solid var(--teal);outline-offset:.1875rem}
+.proof :focus-visible,.contact :focus-visible,footer :focus-visible{outline-color:#fff}
+.proof .story :focus-visible{outline-color:var(--teal)}
+.kick{font:700 .8125rem/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.625rem;min-height:3rem;padding:0 1.5rem;border-radius:62.4375rem;font:700 1rem/1 var(--f);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:background .2s,box-shadow .2s,color .2s}
+.btn.p{background:var(--navy);color:#fff}.btn.p:hover{background:var(--teal)}
+.btn.o{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 .09375rem var(--navy)}.btn.o:hover{background:var(--tint)}
+.btn.w{background:#fff;color:var(--navy)}.btn.w:hover{background:var(--tint)}
+.btn svg{width:1.125rem;height:1.125rem;flex:none}
+/* nav */
+.nav{position:sticky;top:0;z-index:40;height:var(--nav);background:#fff;border-bottom:.0625rem solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:1.75rem}
+.brand img{display:block;height:1.875rem;width:auto}
+.nav ul{display:flex;gap:1.75rem;margin:0 0 0 auto;padding:0;list-style:none}
+.nav ul a{color:var(--navy);text-decoration:none;font-weight:600}
+.nav ul a:hover{color:var(--teal)}
+/* voyage stage */
+.voyage{position:relative;background:#fff}
+/* while the boat still has ports to sail to, the page itself holds still: one scroll, one port */
+html.hold,html.hold body,html.hold .nav,html.hold .voyage{touch-action:none;overscroll-behavior:none}
+/* the sky is plain white, and everything that stands still on the stage (sea, course, ports, text) is painted before anything
+   that moves: a browser that draws without a graphics chip can then keep it all as one flat picture */
+.stage{position:relative;overflow:hidden;isolation:isolate;height:var(--H);background:#fff}
+.world{position:absolute;top:0;bottom:0;left:0;width:100%;z-index:1}
+.voyage.pan .world{will-change:transform}
+.route{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.route path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.route .water{fill:url(#seafill)}
+.route .edge{stroke:#B7D0DF;stroke-width:.09375rem}
+.route .ahead{stroke:var(--teal);stroke-width:.1875rem;stroke-dasharray:.1 10;opacity:.75}
+/* the solid course behind the boat: one short piece per sail, each under a box that slides along with the boat and uncovers it */
+.leg{position:absolute;z-index:4;overflow:hidden;pointer-events:none}
+.leg>div{position:absolute;inset:0}
+.leg svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.leg path{fill:none;stroke:var(--teal);stroke-width:.1875rem;stroke-linecap:round;stroke-linejoin:round}
+.swell{position:absolute;left:0;top:0;height:100%;overflow:visible;pointer-events:none}
+.swell path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-dasharray:38 30;opacity:.65}
+.swell path+path{stroke-dasharray:20 42;opacity:.45}
+/* the wind: long lines streaming across the sky, each one moved by the browser itself. They are drawn over the text and fade out around it */
+.windbox{position:absolute;left:0;top:0;z-index:4;overflow:hidden;pointer-events:none;contain:strict}
+.air,.air>div{position:absolute;left:0;top:0;width:100%;height:100%}
+.air{will-change:transform}
+.air i{position:absolute;left:0;top:0;height:.1875rem;border-radius:.1875rem;transform-origin:72% 50%;will-change:transform,translate,rotate;background:linear-gradient(90deg,rgba(142,196,219,0),rgba(142,196,219,1) 72%,rgba(142,196,219,0))}
+.air .b{height:.125rem;background:linear-gradient(90deg,rgba(142,196,219,0),rgba(142,196,219,.74) 72%,rgba(142,196,219,0))}
+.air .c{height:.156rem;background:linear-gradient(90deg,rgba(21,96,130,0),rgba(21,96,130,.62) 72%,rgba(21,96,130,0))}
+/* words that the wind can carry off */
+.wd{display:inline-block}
+.voyage.wind .intro,.voyage.wind .card{transition:none}
+.voyage.wind .card,.voyage.wind .intro.off{opacity:1;transform:none}
+.boat{position:absolute;left:0;top:0;z-index:5;width:clamp(4.5rem,min(10.5vw,calc(var(--H)*.18)),10.25rem);transform-origin:52% 100%;will-change:transform}
+.boat img{display:block;width:100%;height:auto;transform-origin:52% 100%;animation:bob 4.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.9deg)}50%{transform:translateY(.09375rem) rotate(.9deg)}}
+.stop{position:absolute;left:0;top:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:var(--lg,.5625rem);padding:0;border:0;background:none;color:var(--navy);font:800 1.0625rem/1 var(--f);cursor:pointer;transform:translate(-50%,-.5rem)}
+.stop .dot{position:relative;width:1rem;height:1rem;border-radius:50%;background:#fff;border:.15625rem solid var(--navy)}
+.stop .lb{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;padding:.3125rem 1rem .3125rem .3125rem;border-radius:6.1875rem;background:#fff;box-shadow:inset 0 0 0 .09375rem #C5D9E5;transition:opacity .3s}
+.ic{display:grid;place-items:center;flex:none;width:1.65em;height:1.65em;border-radius:50%;background:var(--tint);color:var(--navy);font-size:.82em;line-height:1}
+.ic svg{width:68%;height:68%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.stop.past .dot{background:var(--navy)}
+.stop.past .lb{color:var(--muted)}
+.stop.on .dot{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 .375rem rgba(21,96,130,.18)}
+.stop.on .lb{background:var(--teal);color:#fff;box-shadow:0 .625rem 1.375rem -.75rem rgba(14,40,65,.75)}
+.stop.on .ic,.tag .ic{background:#fff;color:var(--teal)}
+/* a ring that spreads from the port the boat has just reached */
+.ping{position:absolute;left:0;top:0;z-index:5;width:1rem;height:1rem;margin:-.5rem 0 0 -.5rem;border-radius:50%;border:.125rem solid var(--teal);opacity:0;pointer-events:none}
+@media (hover:hover){.stop:hover .lb{box-shadow:inset 0 0 0 .09375rem var(--teal)}.stop.on:hover .lb{box-shadow:0 .625rem 1.375rem -.75rem rgba(14,40,65,.75)}}
+/* the same tag, with the same icon, heads the text of each stop, so the text and its port read as one */
+.tag{display:inline-flex;align-items:center;gap:.5em;vertical-align:middle;margin:-.3em .8em -.2em 0;padding:.3em .95em .3em .3em;border-radius:6.1875rem;background:var(--teal);color:#fff;font-weight:800;line-height:1;white-space:nowrap}
+/* scroll cue and progress line */
+.cue{position:absolute;left:0;top:0;z-index:6;display:flex;align-items:center;gap:.625rem;min-height:2.625rem;padding:.25rem .25rem .25rem 1.125rem;border:.0625rem solid var(--line);border-radius:6.1875rem;background:#fff;box-shadow:0 .625rem 1.625rem -.875rem rgba(14,40,65,.45);color:var(--navy);font:700 .9375rem/1 var(--f);white-space:nowrap;cursor:pointer;transition:opacity .35s,border-color .2s;will-change:transform}
+.cue:hover{border-color:var(--teal)}
+.cue i{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--teal);color:#fff}
+.cue svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-.125rem)}50%{transform:translateY(.1875rem)}}
+.cue.gone,.cue.hid{opacity:0;pointer-events:none}
+.cue.gone{transition-duration:.15s}
+/* a small switch that pauses all motion */
+.motion{position:absolute;left:max(var(--pad),calc(50% - var(--col) / 2 + var(--pad)));bottom:1rem;z-index:6;display:inline-flex;align-items:center;gap:.5rem;height:2rem;padding:0 .875rem 0 .6875rem;border:.0625rem solid var(--line);border-radius:6.1875rem;background:rgba(255,255,255,.7);color:var(--muted);font:600 .8125rem/1 var(--f);white-space:nowrap;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.motion[hidden]{display:none}
+.motion:hover{color:var(--navy);border-color:var(--teal);background:#fff}
+.motion svg{flex:none;width:.6875rem;height:.6875rem;fill:currentColor}
+.motion .pl,.motion[aria-pressed=false] .pa{display:none}
+.motion[aria-pressed=false] .pl{display:block}
+.prog{position:absolute;left:0;right:0;bottom:0;height:.1875rem;z-index:6;background:rgba(14,40,65,.08)}
+.prog i{display:block;height:100%;background:var(--teal);transform:scaleX(0);transform-origin:0 50%}
+/* opening */
+.intro{position:absolute;left:0;right:0;top:clamp(1.5rem,5.5vh,4.5rem);margin-top:var(--ishift,0rem);z-index:2;transition:opacity .45s,transform .45s}
+.intro.off{opacity:0;transform:translateY(-1rem);pointer-events:none}
+.intro h1{font-size:calc(clamp(2.375rem,min(5.3vw,calc(var(--H)*.094)),5.25rem) * var(--hs,1));line-height:1.02;letter-spacing:-.03em}
+.intro h1>span{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+.intro h1>span:nth-child(2){animation-delay:.08s}.intro h1>span:nth-child(3){animation-delay:.16s;color:var(--teal)}
+@keyframes rise{from{opacity:0;transform:translateY(.875rem)}to{opacity:1;transform:none}}
+.intro .sub{font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.5;max-width:31em;margin:1.375rem 0 1.75rem;color:var(--muted)}
+.row{display:flex;gap:.75rem;flex-wrap:wrap}
+/* stop text: same place and style as the opening, so the voyage reads as one story. On wider screens the script sets --ts,
+   the largest size that still fits above the boat, and --cw, the width of the text column */
+.cards{position:absolute;inset:0;z-index:2;pointer-events:none}
+.cards>.wrap{position:relative;height:100%}
+.card{position:absolute;top:clamp(1.5rem,5.5vh,4.5rem);margin-top:var(--cshift,0rem);left:var(--pad);width:min(calc(35rem * var(--ts,1)),var(--cw,37.5rem),calc(100% - 2 * var(--pad)));opacity:0;transform:translateY(.875rem);transition:opacity .45s,transform .45s}
+.card.on{opacity:1;transform:none;pointer-events:auto}
+.eye{font:700 calc(.6875rem + .25rem * var(--ts,1))/1.3 var(--f);color:var(--teal);margin-bottom:calc(1rem * var(--ts,1))}
+.card h3{font-size:calc(2.375rem * var(--ts,1));line-height:1.08;letter-spacing:-.025em;margin-bottom:calc(.875rem * var(--ts,1) + .125rem)}
+.how{font-size:calc(.5625rem + .5625rem * var(--ts,1));line-height:1.5;color:var(--muted);max-width:31em}
+.how b{color:var(--navy)}
+.pf{display:flex;align-items:baseline;gap:.875rem;margin-top:calc(1.375rem * var(--ts,1))}
+.pf>b{flex:none;font:800 calc(2.25rem * var(--ts,1))/1 var(--f);letter-spacing:-.02em;color:var(--teal);white-space:nowrap}
+.pf>span{font-size:calc(.5rem + .5rem * var(--ts,1));line-height:1.4;color:var(--muted)}
+.pf>span{text-wrap:balance}
+/* wide screens: the text on the left, its result large on the right */
+.voyage.wide .card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:calc(2.75rem * var(--ts,1));align-content:start;width:var(--cw,37.5rem)}
+.voyage.wide .card>*{grid-column:1;max-width:calc(36.25rem * var(--ts,1))}
+.voyage.wide .card>.eye{grid-column:1/-1;max-width:none}
+.voyage.wide .card>.pf{grid-column:2;grid-row:2/span 2;align-self:start;flex-direction:column;align-items:flex-start;gap:calc(.75rem * var(--ts,1));margin-top:calc(.125rem * var(--ts,1));max-width:none}
+.voyage.wide .pf>b{font-size:calc(3.75rem * var(--ts,1));letter-spacing:-.03em;line-height:.86}
+.voyage.wide .pf>span{font-size:calc(.5625rem + .5rem * var(--ts,1));max-width:11em}
+/* fallback without the sailing scene */
+html:not(.js) .stage,.voyage.nopin .stage{height:auto;min-height:0;background:#fff;padding:2.25rem 0 3rem}
+html:not(.js) :is(.world,.boat,.ping,.cue,.prog,.windbox,.motion),.voyage.nopin :is(.world,.boat,.ping,.cue,.prog,.windbox,.motion){display:none}
+html:not(.js) .intro,.voyage.nopin .intro{position:static;margin-top:0;margin-bottom:2rem}
+html:not(.js) .cards,.voyage.nopin .cards{position:static}
+html:not(.js) .cards>.wrap,.voyage.nopin .cards>.wrap{display:grid;gap:2rem;max-width:47.5rem;height:auto}
+html:not(.js) .card+.card,.voyage.nopin .card+.card{border-top:.0625rem solid var(--line);padding-top:2rem}
+html:not(.js) .card,.voyage.nopin .card{position:static;opacity:1;transform:none;width:auto}
+/* results */
+.proof{background:var(--navy);color:#fff;padding:clamp(4rem,8vw,7rem) 0}
+.proof .kick{color:var(--sky)}
+.proof h2{font-size:clamp(1.875rem,3.8vw,3.25rem);max-width:16em}
+.pick{color:var(--soft);margin:.875rem 0 2rem}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:stretch}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(clamp(6.5rem,10.2vw,9.125rem),1fr);gap:.75rem}
+.tile{display:grid;place-items:center;align-content:center;padding:.75rem;border-radius:.875rem;border:.0625rem solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:#fff;font:800 clamp(1.0625rem,1.5vw,1.3125rem)/1.1 var(--f);letter-spacing:-.01em;text-align:center;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+@media (hover:hover){.tile:hover{transform:translateY(-.125rem);border-color:rgba(255,255,255,.45)}}
+.tiles>[aria-live]{grid-column:1/-1}
+.tile img{max-width:78%;max-height:var(--h,2.375rem);object-fit:contain}
+.tile small{display:block;margin-top:.375rem;font:500 .78125rem/1.25 var(--f);letter-spacing:0;color:var(--soft)}
+.tile[aria-pressed=true]{background:var(--teal);border-color:var(--teal)}
+.tile[aria-pressed=true] small{color:#DCEBF3}
+/* sizes inside a story follow --fs, which the script sets per story so that each one fills the same box */
+.story{background:#fff;color:var(--navy);border-radius:1.125rem;padding:calc(clamp(1.25rem,2.1vw,1.75rem) * var(--fs,1)) clamp(1.25rem,2.3vw,2rem);margin-bottom:1rem}
+.js .story{margin:0}.js .story:not(.on){display:none}
+/* wider screens: all stories share one box, the same size as the logos, so only the content changes */
+@media (min-width:701px){
+  .js .pp>[aria-live]{display:grid}
+  .js .pp>[aria-live]>.story{grid-area:1/1;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s linear .25s}
+  .js .pp>[aria-live]>.story.on{visibility:visible;opacity:1;transition:opacity .25s}
+  .js .story>.q:first-of-type,.js .story>.nums:last-child{margin-top:auto}
+  .js .story>.nums:last-child{margin-bottom:0}
+  .js .story>.nums:last-child b{font-size:calc(clamp(2.875rem,4.4vw,4rem) * var(--fs,1))}
+  .js .story>.nums:last-child span{font-size:calc(1rem * var(--fs,1))}
+  .pp.fitting{align-items:start}
+  .js .pp.fitting>[aria-live]>.story{align-self:start}
+}
+.who{font:700 calc(.90625rem * var(--fs,1))/1.35 var(--f);color:var(--teal);margin-bottom:calc(.5rem * var(--fs,1))}
+.story h3{font-size:calc(clamp(1.375rem,2vw,1.75rem) * var(--fs,1));line-height:1.15;margin-bottom:calc(.625rem * var(--fs,1))}
+.did{font-size:calc(1.03125rem * var(--fs,1));line-height:1.5;color:var(--muted);margin-bottom:calc(1rem * var(--fs,1))}
+.did.pre{margin-bottom:calc(.5rem * var(--fs,1))}
+ul.did{list-style:none;padding:0;margin-top:0}
+ul.did li{position:relative;padding-left:calc(1.125rem * var(--fs,1))}
+ul.did li+li{margin-top:calc(.3125rem * var(--fs,1))}
+ul.did li::before{content:"";position:absolute;left:.125rem;top:.62em;width:calc(.4375rem * var(--fs,1));height:calc(.4375rem * var(--fs,1));border-radius:50%;background:var(--teal)}
+.nums{display:flex;flex-wrap:wrap;gap:calc(.75rem * var(--fs,1)) 1.75rem;margin-bottom:calc(1.125rem * var(--fs,1))}
+.nums b{display:block;font:800 calc(clamp(2rem,3vw,2.75rem) * var(--fs,1))/1 var(--f);letter-spacing:-.02em;color:var(--teal)}
+.nums span{display:block;max-width:13.5em;margin-top:calc(.375rem * var(--fs,1));font-size:calc(.90625rem * var(--fs,1));line-height:1.4;color:var(--muted)}
+.q{margin:0;padding-top:calc(1rem * var(--fs,1));border-top:.0625rem solid var(--line)}
+.q+.q{border-top:0;padding-top:0;margin-top:calc(.875rem * var(--fs,1))}
+.q blockquote{margin:0;padding-left:1rem;border-left:.1875rem solid var(--teal);font:500 calc(1.03125rem * var(--fs,1))/1.5 var(--f)}
+.q figcaption{margin-top:calc(.5rem * var(--fs,1));padding-left:1.1875rem;font-size:calc(.875rem * var(--fs,1));line-height:1.4;color:var(--muted)}
+.q figcaption b{display:block;font-size:calc(.9375rem * var(--fs,1));color:var(--navy)}
+/* what makes the difference */
+.diff{background:var(--tint);padding:clamp(4rem,8vw,7rem) 0}
+.diff h2{font-size:clamp(1.875rem,3.8vw,3.25rem);max-width:15em}
+.diff .def{font-size:clamp(1.6875rem,3.1vw,2.75rem);line-height:1.16;max-width:23em}
+.lede{font:500 clamp(1.125rem,1.55vw,1.375rem)/1.5 var(--f);color:var(--muted);max-width:44em;margin-top:1.25rem}
+.def+.lede{margin-top:clamp(1.5rem,3vw,2.25rem)}
+.lede,.steps p{text-wrap:pretty}
+.steps{--g:clamp(1.125rem,2.2vw,2rem);list-style:none;margin:clamp(2.25rem,4.5vw,3.75rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g)}
+.steps li{position:relative;padding-top:2.125rem}
+.steps li::before{content:"";position:absolute;left:1rem;right:calc(-1 * var(--g));top:.4375rem;height:.125rem;background:var(--sky)}
+.steps li:last-child::before{display:none}
+.steps li::after{content:"";position:absolute;left:0;top:0;width:1rem;height:1rem;border-radius:50%;background:#fff;border:.15625rem solid var(--teal)}
+.steps li:last-child::after{background:var(--teal)}
+.steps h3{font:700 .8125rem/1.15 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.625rem}
+.steps p{font:500 clamp(1.0625rem,1.3vw,1.1875rem)/1.45 var(--f);color:var(--navy);max-width:19em}
+.diff .q{margin:clamp(2.5rem,5vw,4rem) 0 0;padding-top:0;border-top:0;max-width:50em}
+.diff .q blockquote{font:600 clamp(1.1875rem,1.6vw,1.5rem)/1.45 var(--f);color:var(--navy)}
+.diff .q figcaption{margin-top:.75rem;font-size:.9375rem}
+.diff .q figcaption b{font-size:1rem}
+/* about */
+.about{background:#fff;padding:clamp(4rem,8vw,7rem) 0}
+.ab{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.me{position:relative;margin:0 1.125rem 1.125rem 0}
+.me::before{content:"";position:absolute;inset:1.125rem -1.125rem -1.125rem 1.125rem;border-radius:1.125rem;background:var(--tint)}
+.me img{position:relative;display:block;width:100%;height:auto;border-radius:1.125rem}
+.about h2{font-size:clamp(2.125rem,4.2vw,3.5rem);margin-bottom:1.25rem}
+.lead{font:600 clamp(1.25rem,1.9vw,1.625rem)/1.35 var(--f);margin-bottom:1.125rem}
+.about .txt>p:not(.lead):not(.kick){font-size:1.125rem;color:var(--muted);max-width:38em;margin-bottom:1rem}
+/* contact */
+.contact{position:relative;overflow:hidden;background:var(--teal);color:#fff;padding:clamp(4.5rem,9vw,7.75rem) 0}
+.contact h2{position:relative;font-size:clamp(2.125rem,5vw,4.5rem);max-width:12em}
+.contact p{position:relative;font-size:clamp(1.125rem,1.7vw,1.375rem);font-weight:500;margin:1.125rem 0 1.875rem;color:rgba(255,255,255,.92)}
+.contact .row{position:relative}
+.dashes{position:absolute;right:-1.875rem;top:50%;transform:translateY(-50%);width:clamp(12.5rem,28vw,26.25rem);fill:rgba(255,255,255,.13)}
+footer{background:var(--navy);color:var(--soft);font-size:.875rem;padding:1.625rem 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:.875rem;flex-wrap:wrap}
+footer img{display:block;height:1.375rem;width:auto}
+@media (max-width:900px){
+  .nav ul{display:none}.nav .btn{margin-left:auto}
+  .pp{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .ab{grid-template-columns:minmax(0,1fr);align-items:start}.me{max-width:15rem}
+  .dashes{top:auto;bottom:-.875rem;right:-1.625rem;transform:none;width:9.375rem}
+}
+@media (max-width:700px){
+  :root{--nav:3.75rem}
+  .brand img{height:1.625rem}
+  .nav .btn{min-height:2.625rem;padding:0 1.125rem;font-size:.9375rem}
+  .boat{width:clamp(3.125rem,calc(var(--H)*.105),4.375rem)}
+  .card{top:clamp(1.125rem,4vh,2.5rem)}
+  .eye{font-size:calc(.875rem * var(--tp,1));margin-bottom:calc(.75rem * var(--tp,1))}
+  .tag{display:flex;width:max-content;margin:0 0 .5625rem}
+  .card h3{font-size:calc(min(8.4vw,2rem) * var(--tp,1));margin-bottom:calc(.75rem * var(--tp,1))}
+  .how{font-size:calc(1rem * var(--tp,1))}
+  .pf{margin-top:calc(1.125rem * var(--tp,1))}
+  .pf>b{font-size:calc(2.375rem * var(--tp,1))}.pf>span{font-size:calc(.90625rem * var(--tp,1))}
+  .stop{flex-direction:row;gap:.375rem;font-size:.8125rem;transform:translate(-.4375rem,-50%)}
+  .stop .dot{flex:none;width:.875rem;height:.875rem;border-width:.125rem}
+  .stop .lb{gap:.375rem;padding:.25rem .625rem .25rem .25rem}
+  .stop.past .lb{opacity:0}
+  .cue{min-height:2.25rem;padding:.1875rem .1875rem .1875rem .875rem;gap:.5rem;font-size:.84375rem}
+  .cue i{width:1.75rem;height:1.75rem}
+  .motion{bottom:.75rem}
+  .motion:not(.asks){width:2rem;padding:0;justify-content:center}
+  .motion:not(.asks) span{position:absolute;width:.0625rem;height:.0625rem;overflow:hidden;clip:rect(0 0 0 0)}
+  .cue svg{width:.875rem;height:.875rem}
+  .intro{top:clamp(1.125rem,4vh,2.5rem)}
+  .intro h1{font-size:min(10.6vw,calc(var(--H)*.08),2.875rem)}
+  .intro .sub{font-size:1rem;margin:1rem 0 1.25rem}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:.5rem}
+  .tile.wide{grid-column:1/-1}
+  .tile{height:4rem;padding:.5rem;border-radius:.75rem;font-size:1rem}
+  .tile img{max-height:calc(var(--h,2.375rem)*.62)}
+  .tile small{display:none}
+  .tiles>[aria-live] .story{margin:.125rem 0 .375rem}
+  .q blockquote{font-size:1rem}
+  .did{font-size:1rem}
+  .about .txt>p:not(.lead):not(.kick){font-size:1.0625rem}
+}
+@media (max-width:1000px){
+  .steps{--g:1.5rem;grid-template-columns:minmax(0,1fr)}
+  .steps li{padding:0 0 0 2.125rem}
+  .steps li::before{left:.4375rem;right:auto;top:1.1875rem;bottom:calc(-1 * var(--g));width:.125rem;height:auto}
+  .steps li:last-child::before{display:none}
+  .steps li::after{top:-.0625rem}
+  .steps h3{margin-bottom:.375rem}
+  .steps p{max-width:30em}
+}
+@media (max-width:700px){
+  .lede{font-size:1.0625rem}
+}
+/* smaller opening text (and on phones smaller stop text), switched on by the script only when it would not fit above the boat */
+.voyage.tight .intro h1{font-size:clamp(2rem,min(4.4vw,calc(var(--H)*.08)),4rem)}
+.voyage.tight .intro .sub{font-size:.9375rem;max-width:40em;margin:.875rem 0 1.125rem}
+@media (min-width:701px){
+  .voyage.tight .intro h1>span:nth-child(-n+2){display:inline-block}
+  .voyage.tight .intro h1>span:first-child{margin-right:.26em}
+}
+@media (max-width:700px){
+  .air i{height:.125rem}.air .b{height:.09375rem}.air .c{height:.125rem}
+  .voyage.tight .card{top:.75rem}
+  .voyage.tight .eye{font-size:.84375rem;margin-bottom:.625rem}
+  .voyage.tight .tag{margin-bottom:.375rem}
+  .voyage.tight .card h3{font-size:1.5rem;margin-bottom:.625rem}
+  .voyage.tight .how{font-size:.90625rem;line-height:1.45}
+  .voyage.tight .pf{margin-top:.875rem}
+  .voyage.tight .pf>b{font-size:1.5rem}
+  .voyage.tight .pf>span{font-size:.8125rem}
+  .voyage.tight .intro h1{font-size:min(9.6vw,calc(var(--H)*.072),2.5rem)}
+  .voyage.tight .intro .sub{max-width:none}
+}
+/* all motion paused with the switch */
+.still .boat img,.still .cue svg,.still .intro h1>span{animation:none}
+.still .card,.still .intro,.still .stop .lb,.still .cue{transition:none}
+</style>
 </head>
 <body>
-    <img src="logo.png" alt="Truwind">
+<!-- Icons for Deal, Grow and Influence: Lucide (lucide.dev), ISC License.
+Copyright (c) 2026 Lucide Icons and Contributors
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-deal" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+  <symbol id="i-grow" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+  <symbol id="i-influence" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></symbol>
+  <symbol id="i-sell" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="1.7"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#voyage" data-go="-1" aria-label="Truwind, back to top"><img src="img/truwind-logo.png" alt="Truwind" width="149" height="30"></a>
+    <ul>
+      <li><a href="#difference">How I help</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a class="btn p" href="#contact">Let’s talk</a>
+  </div>
+</header>
+
+<main>
+  <section class="voyage" id="voyage">
+    <h2 class="sr">How I help</h2>
+    <div class="stage">
+      <div class="windbox" aria-hidden="true"><div class="air"><div></div><div></div></div></div>
+      <div class="world">
+        <svg class="route" aria-hidden="true">
+          <defs>
+            <linearGradient id="seafill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5EFF5"/><stop offset="1" stop-color="#D2E3ED"/></linearGradient>
+          </defs>
+          <path class="water"/>
+          <path class="edge"/>
+          <path class="ahead"/>
+        </svg>
+        <svg class="swell" aria-hidden="true"><path/><path/></svg>
+        <div aria-hidden="true"><div class="leg"><div><svg><path/></svg></div></div><div class="leg"><div><svg><path/></svg></div></div><div class="leg"><div><svg><path/></svg></div></div><div class="leg"><div><svg><path/></svg></div></div></div>
+
+        <button class="stop" type="button"><span class="dot" aria-hidden="true"></span><span class="lb"><b class="ic" aria-hidden="true"><svg><use href="#i-deal"/></svg></b>Deal</span></button>
+        <button class="stop" type="button"><span class="dot" aria-hidden="true"></span><span class="lb"><b class="ic" aria-hidden="true"><svg><use href="#i-grow"/></svg></b>Grow</span></button>
+        <button class="stop" type="button"><span class="dot" aria-hidden="true"></span><span class="lb"><b class="ic" aria-hidden="true"><svg><use href="#i-influence"/></svg></b>Influence</span></button>
+        <button class="stop" type="button"><span class="dot" aria-hidden="true"></span><span class="lb"><b class="ic" aria-hidden="true"><svg><use href="#i-sell"/></svg></b>Sell</span></button>
+      </div>
+
+      <div class="intro">
+        <div class="wrap">
+          <h1><span>Let’s make</span><span>your business</span><span>win.</span></h1>
+          <p class="sub">For PE firms and business leaders with a growth question. I get on board with your team, find out what’s really holding growth back, and help fix it together, so that your team levels up and scales after I leave.</p>
+          <div class="row">
+            <a class="btn p" href="#contact">Let’s talk</a>
+            <a class="btn o" href="#voyage" data-go="0">See how I help<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards"><div class="wrap">
+        <article class="card">
+          <p class="eye"><span class="tag"><b class="ic"><svg><use href="#i-deal"/></svg></b> Deal</span>When a deal is happening</p>
+          <h3>You’re buying or selling a company</h3>
+          <p class="how"><b>How I help:</b> commercial due diligence and value creation plans for buyers, and management plans and exit readiness scans for sellers.</p>
+          <p class="pf"><b>20+</b><span>deals supported for private equity firms</span></p>
+        </article>
+        <article class="card">
+          <p class="eye"><span class="tag"><b class="ic"><svg><use href="#i-grow"/></svg></b> Grow</span>When you want to grow</p>
+          <h3>You have a high growth ambition</h3>
+          <p class="how"><b>How I help:</b> we break it down into the sectors and segments where you can really win, and make it executable for your organization.</p>
+          <p class="pf"><b>8-20%</b><span>yearly sales growth</span></p>
+        </article>
+        <article class="card">
+          <p class="eye"><span class="tag"><b class="ic"><svg><use href="#i-influence"/></svg></b> Influence</span>When you want to be top of mind</p>
+          <h3>Buyers should think of you first</h3>
+          <p class="how"><b>How I help:</b> data-driven marketing that tests audiences and creatives before you scale, and engages high-value decision makers faster than your competition, so you’re top of mind.</p>
+          <p class="pf"><b>25%</b><span>more from the same media budget</span></p>
+        </article>
+        <article class="card">
+          <p class="eye"><span class="tag"><b class="ic"><svg><use href="#i-sell"/></svg></b> Sell</span>When you want sales to modernize</p>
+          <h3>Your sales team needs a new playbook</h3>
+          <p class="how"><b>How I help:</b> one clear sales process, KPIs that matter, and bonuses that pay for growth.</p>
+          <p class="pf"><b>10%</b><span>leaner team, while growing 8% per year</span></p>
+        </article>
+      </div></div>
+
+      <div class="boat" aria-hidden="true"><img src="img/boat.png" alt="" width="264" height="227"></div>
+      <div class="ping" aria-hidden="true"></div>
+      <button class="cue" type="button"><span>Scroll down to set sail</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></i></button>
+      <button class="motion" type="button" aria-pressed="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="pa" d="M2 1h3v10H2zM7 1h3v10H7z"/><path class="pl" d="M2.5 .8v10.4L11 6z"/></svg><span>Pause motion</span></button>
+      <div class="prog" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <section class="proof" id="results">
+    <div class="wrap">
+      <p class="kick">Results</p>
+      <h2>Some of the businesses I’ve helped win</h2>
+      <p class="pick" id="pickhint">Hover over a logo to see the goal, the result and what they say.</p>
+      <div class="pp">
+        <div class="tiles" role="group" aria-label="Clients">
+          <button class="tile" type="button" data-k="cordstrap"><img src="img/logos/cordstrap.png" alt="Cordstrap"></button>
+          <button class="tile" type="button" data-k="curtec"><img src="img/logos/curtec.png" alt="CurTec"></button>
+          <button class="tile" type="button" data-k="nestle"><img style="--h:3.5rem" src="img/logos/nestle.png" alt="Nestlé"></button>
+          <button class="tile" type="button" data-k="heineken"><img style="--h:2.125rem" src="img/logos/heineken.png" alt="Heineken"></button>
+          <button class="tile" type="button" data-k="reckitt"><img style="--h:3rem" src="img/logos/reckitt.png" alt="Reckitt"></button>
+          <button class="tile" type="button" data-k="shell"><img style="--h:3.375rem" src="img/logos/shell.png" alt="Shell"></button>
+          <button class="tile" type="button" data-k="akzo"><img src="img/logos/akzonobel.png" alt="AkzoNobel"></button>
+          <button class="tile" type="button" data-k="dist">IT distributor<small>Value-added, 15 countries</small></button>
+          <button class="tile wide" type="button" data-k="pe">PE funds<small>Due diligence and plans</small></button>
+        </div>
+        <div aria-live="polite">
+          <article class="story" data-k="cordstrap">
+            <p class="who">Cordstrap, global cargo-securing manufacturer</p>
+            <h3>From broad focus to winning where it counts</h3>
+            <p class="did">We picked 6 focus industries out of 15, built a growth plan per industry and region, and changed how the team sells.</p>
+            <div class="nums"><div><b>8%</b><span>sales growth vs last year, above budget</span></div><div><b>10%</b><span>leaner sales team, more aligned with growth</span></div></div>
+            <figure class="q">
+              <blockquote>“What we did together on the growth plans, translated into our markets, works very well. So does the sales transformation. Alec had a real, positive impact on our business.”</blockquote>
+              <figcaption><b>Brad Tribble</b>CEO, Cordstrap</figcaption>
+            </figure>
+          </article>
+          <article class="story" data-k="curtec">
+            <p class="who">CurTec, pharma packaging manufacturer</p>
+            <h3>From casting wide nets to fishing with spears</h3>
+            <p class="did">We chose 3 focus industries, then launched the company’s first account-based marketing program, with sales on the same must-have accounts.</p>
+            <div class="nums"><div><b>+21%</b><span>year-on-year sales growth in focus industries, above budget</span></div><div><b>7 of 10</b><span>must-have accounts entered</span></div></div>
+            <figure class="q">
+              <blockquote>“He has a strong ability to combine analytical depth with a hands-on mentality… I’d highly recommend Alec to any B2B company looking for someone who connects commercial strategy with execution.”</blockquote>
+              <figcaption><b>Bart van Berkel</b>CEO, CurTec</figcaption>
+            </figure>
+          </article>
+          <article class="story" data-k="nestle">
+            <p class="who">Nestlé, THOMY in Switzerland, with Coop</p>
+            <h3>Grow THOMY’s sales online</h3>
+            <p class="did">A new digital-first way of working across brand, sales, retailer and agencies, later used for other categories.</p>
+            <div class="nums"><div><b>+20%</b><span>media efficiency</span></div><div><b>+8%</b><span>online sell-out at Coop.ch</span></div></div>
+            <figure class="q">
+              <blockquote>“Alec is a well-experienced project leader and with his leadership THOMY was able to accelerate its digital transformation, resulting in a double digit eComm growth year on year!”</blockquote>
+              <figcaption><b>Tobias Von Rohr</b>Head of Partnerships and Reputation, Nestlé Switzerland</figcaption>
+            </figure>
+          </article>
+          <article class="story" data-k="heineken">
+            <p class="who">Heineken</p>
+            <h3>Digitize how Heineken sells to its trade customers</h3>
+            <p class="did">The value proposition, the choice of technology and vendor, and the launch across multiple markets.</p>
+            <div class="nums"><div><b>+€250m</b><span>in B2B platform revenue</span></div></div>
+            <figure class="q">
+              <blockquote>“Alec’s dynamic and well-thought out leadership energized and motivated everyone around him. A keen problem solver with a level-headed optimism, Alec created a positive ‘can-do’ environment.”</blockquote>
+              <figcaption><b>Stuti Talwar</b>Member of the project team</figcaption>
+            </figure>
+          </article>
+          <article class="story" data-k="reckitt">
+            <p class="who">Reckitt</p>
+            <h3>Get more households to buy the brand</h3>
+            <p class="did">A data-driven way of working at a pilot brand, then a playbook to scale it to other brands.</p>
+            <div class="nums"><div><b>&gt;90%</b><span>sales lift vs prior year at the pilot brand</span></div></div>
+            <figure class="q">
+              <blockquote>“We worked together for over 6 months and he delivered on all the challenging tasks he was dealing with. He’s an extremely strong manager and working with him is a pleasure!”</blockquote>
+              <figcaption><b>Samuele Pajola</b>Marketing Director, Reckitt</figcaption>
+            </figure>
+          </article>
+          <article class="story" data-k="shell">
+            <p class="who">Shell, retail in the Benelux</p>
+            <h3>Bring more people into the shops</h3>
+            <p class="did">Marketing moved from top-down plans to data-driven decisions, proven with live experiments and run on new dashboards.</p>
+            <div class="nums"><div><b>+30%</b><span>media effectiveness</span></div><div><b>+5%</b><span>incremental margin</span></div></div>
+            <figure class="q">
+              <blockquote>“…helped define the key elements our organization needed to take the next step, and worked closely with the teams to transfer key capabilities and open up the mindset to what is possible using digital and data.”</blockquote>
+              <figcaption><b>Hilmar van den Dool</b>General Manager, Shell Retail Benelux &amp; France</figcaption>
+            </figure>
+          </article>
+          <article class="story" data-k="akzo">
+            <p class="who">AkzoNobel, decorative paints in the UK</p>
+            <h3>Find the growth in selling paint online</h3>
+            <p class="did">An e-commerce growth strategy for consumers and trade: what to offer online, the team and way of working to run it, a business case across categories, and the roll-out plan.</p>
+          </article>
+          <article class="story" data-k="dist">
+            <p class="who">Value-added IT distributor, 15 countries</p>
+            <h3>15 countries, one sales model</h3>
+            <p class="did pre">Built with the country teams, so they owned it:</p>
+            <ul class="did">
+              <li>2,500 resellers segmented, with a sales approach per segment</li>
+              <li>Go-to-market roles, with targets and aligned incentives</li>
+              <li>Quick wins executed in every country</li>
+              <li>A CRM and clean data, as the foundation for everything else</li>
+            </ul>
+            <div class="nums"><div><b>+€3m</b><span>incremental sales from the quick wins</span></div></div>
+          </article>
+          <article class="story" data-k="pe">
+            <p class="who">Private equity firms</p>
+            <h3>Check if the growth story holds up</h3>
+            <p class="did">Commercial due diligence and value creation plans in B2B software, electronics, media, retail, automotive and consumer brands, and an exit plan for an industrial manufacturer.</p>
+            <div class="nums"><div><b>20+</b><span>commercial due diligence and value creation plans</span></div></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="diff" id="difference">
+    <div class="wrap">
+      <p class="kick">What makes the difference</p>
+      <h2 class="def">Strategy is believing in a specific but uncertain future strongly enough to commit the resources to will it into reality.</h2>
+      <p class="lede">Most companies have strong growth ambitions. I come in to make that ambition specific by helping leadership choose the best paths to grow, and ensure the organization understands, trusts, can and wants to execute it.</p>
+      <ol class="steps">
+        <li><h3>Ambition</h3><p>Your growth ambition…</p></li>
+        <li><h3>Where to play</h3><p>…made specific in the sectors and customers that will get you there…</p></li>
+        <li><h3>How to win</h3><p>…through unique reasons and actions that make those customers choose you…</p></li>
+        <li><h3>Execution</h3><p>…made executable for every team: a new way of thinking and working, excitement, data, KPIs and incentives…</p></li>
+        <li><h3>Results</h3><p>…until it shows in your sales, and your team owns it after I leave.</p></li>
+      </ol>
+      <figure class="q">
+        <blockquote>“He becomes part of the team, which means people trust him and actually follow through on the recommendations. This leads to impact, which is what sets Alec apart from other consultants.”</blockquote>
+        <figcaption><b>Brad Tribble</b>CEO, Cordstrap</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap ab">
+      <figure class="me"><img src="img/alec.jpg" alt="Alec Vardanian" width="331" height="455"></figure>
+      <div class="txt">
+        <p class="kick">About</p>
+        <h2>Hi, I’m Alec.</h2>
+        <p class="lead">Last 15 years I’ve spent on one thing: making businesses win.</p>
+        <p>For private equity firms, that means 20+ deals on due diligence and value creation plans. For companies, it means growing Cordstrap’s focus industries, filling CurTec’s pipeline, growing e-commerce for Nestlé and digitizing Heineken’s route to market, to name a few. This breadth helps me find the big opportunities worth pursuing.</p>
+        <p>I make things simple and get people on board. But I don’t make it easy. Making a business win is hard. As it should be. But winning is fun, and highly rewarding.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <svg class="dashes" viewBox="0 0 220 150" aria-hidden="true"><rect x="56" y="0" width="150" height="30" rx="15"/><rect x="0" y="60" width="62" height="30" rx="15"/><rect x="84" y="60" width="136" height="30" rx="15"/><rect x="56" y="120" width="150" height="30" rx="15"/></svg>
+    <div class="wrap">
+      <h2>PE firm or business leader with a growth question?</h2>
+      <p>Always happy to connect.</p>
+      <div class="row">
+        <a class="btn w" href="https://www.linkedin.com/in/alecvardanian/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.03c0-1.2-.02-2.75-1.68-2.75-1.68 0-1.94 1.31-1.94 2.66V21h-4z"/></svg>Connect on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><img src="img/truwind-logo-white.png" alt="Truwind" width="110" height="22"><span>Truwind is a brand of The Vardanian Company SL, Barcelona</span><span>Legal notice · Privacy</span></div>
+</footer>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const voy = $('#voyage'), stage = $('.stage', voy), world = $('.world', voy), boat = $('.boat', voy);
+  const water = $('.water', voy), edge = $('.edge', voy), ahead = $('.ahead', voy), swell = $('.swell', voy);
+  const legs = $$('.leg', voy).map(el => ({ el, inn: el.firstElementChild, path: $('path', el) }));
+  const ring = $('.ping', voy);
+  const intro = $('.intro', voy), cards = $$('.card', voy), stops = $$('.stop', voy);
+  const cue = $('.cue', voy), cueText = $('.cue span', voy), bar = $('.prog i', voy), navBar = $('.nav');
+  const root = document.documentElement;
+  const canAnimate = 'KeyframeEffect' in window && 'Animation' in window && !!Element.prototype.animate;
+  // The sailing is the page, so it plays for every visitor, also where the device asks for less motion (many office PCs have
+  // that switched on, and their owners would never see the voyage). A switch on the stage pauses all of it: "reduce" is true
+  // while the motion is paused.
+  const asksLess = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paused = false;
+  try { paused = sessionStorage.getItem('tw-motion') === 'off'; } catch (e) { /* no storage here */ }
+  let reduce = paused || !canAnimate;
+  const how = () => reduce ? 'auto' : 'smooth';
+  root.classList.toggle('still', reduce);
+  const CUE = ['Scroll down to set sail', 'Keep scrolling', 'Scroll down for results'];
+  const HX = .52;                  // the hull's centre, as a share of the boat picture's width
+  let U = 1;                       // the design's scale: 1 on ordinary screens, larger on very large ones (the root font size)
+  let GAPC = 14;                   // space between the top of the mast and the scroll cue
+  const TS = 1400;                 // one sail from port to port, in ms: the same on a wheel, a trackpad, a finger and the keys
+  const DWELL = 160;               // a short rest at each port before the next scroll counts
+  const CHAIN = 420;               // a wheel that keeps turning sails on after this long at a port
+  const WIND = -1;                // which way the wind blows across the screen: -1 from right to left (Alec, 7 Dec), 1 from left to right
+  const LEAN = 3.2;                // how far the mast leans into the gust, in degrees
+  const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };   // fixed "random" numbers
+  const clamp01 = x => Math.min(1, Math.max(0, x));
+  const smooth = t => t * t * (3 - 2 * t);
+  // a cubic-bezier pace as a function: the boat's whole sail is worked out here, so its lean can follow its speed
+  const bez = (x1, y1, x2, y2) => t => {
+    let lo = 0, hi = 1, m = t;
+    for (let i = 0; i < 26; i++) {
+      m = (lo + hi) / 2;
+      if (3 * (1 - m) * (1 - m) * m * x1 + 3 * (1 - m) * m * m * x2 + m * m * m < t) lo = m; else hi = m;
+    }
+    return 3 * (1 - m) * (1 - m) * m * y1 + 3 * (1 - m) * m * m * y2 + m * m * m;
+  };
+  const PACE = bez(.3, .05, .2, 1);   // the boat sets off at once, then glides a long way into the port
+  // One scroll, one port. The voyage is not a stretch of page to scroll through: each swipe, turn of the wheel or key press
+  // starts one sail to the next port, and that sail is a single piece of motion worked out in advance and played by the browser
+  // itself (on its compositor), so it runs at the screen's own frame rate and looks the same on every device. While the boat
+  // is under way the page holds still; after the last port the page scrolls on to the results.
+  let B = [.34, .53, .72, .91];    // where the four stops sit, as a share of the sea's width (set again on each resize)
+  let W = 0, H = 0, Wd = 0, bw = 0, bh = 0, A = 0, L = 1, yw = 0, gap = 20, R = [0, 0, 0, 0, 0], small = false, wide = false;
+  let nav = 68, pinned = true, cueH = 0, cueWs = [0, 0, 0], cueLate = false, gx = 16, lane = 14, aheadX = 0, LW = 0;
+  let port = 0;       // the port the boat is at, or is sailing to: 0 = the opening, 1 to 4 = the stops
+  let trip = null;    // the sail under way
+  let pending = null; // a port asked for while the boat was still sailing
+  let restAt = -1e9;  // when the boat last came to rest
+
+  // ---- words: the text at each stop is carried off by the same wind as the boat, word by word
+  const blocks = [intro, ...cards].map((el, k) => ({ el, k, words: [] }));
+  const split = (el, block) => {
+    const label = (el.innerText || el.textContent).replace(/\s+/g, ' ').trim();
+    const walk = node => {
+      for (const ch of [...node.childNodes]) {
+        if (ch.nodeType === 1) {
+          if (ch.classList.contains('tag')) { ch.setAttribute('aria-hidden', 'true'); block.words.push({ el: ch, btn: true }); }   // the tag flies in one piece
+          else walk(ch);
+          continue;
+        }
+        if (ch.nodeType !== 3) continue;
+        const frag = document.createDocumentFragment();
+        for (const part of ch.textContent.split(/(\s+)/)) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) { frag.append(part); continue; }
+          const w = document.createElement('span');
+          w.className = 'wd'; w.setAttribute('aria-hidden', 'true'); w.textContent = part;
+          frag.append(w); block.words.push({ el: w });
+        }
+        ch.replaceWith(frag);
+      }
+    };
+    walk(el);
+    if (/^H\d$/.test(el.tagName)) el.setAttribute('aria-label', label);   // screen readers still get the whole sentence
+    else { const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = label; el.prepend(sr); }
+  };
+  $$('h1, .sub', intro).forEach(el => split(el, blocks[0]));
+  $$('.row .btn', intro).forEach(el => blocks[0].words.push({ el, btn: true }));
+  cards.forEach((c, i) => $$('.eye, h3, .how, .pf', c).forEach(el => split(el, blocks[i + 1])));
+  const measureWords = () => {
+    const DY = (small ? 26 : 54) * U, sx = stage.getBoundingClientRect().left;
+    blocks.forEach(b => {
+      const bx = b.el.getBoundingClientRect().left - sx;   // where the block sits on the stage (its own box never moves)
+      const pos = b.words.map(w => [w.el.offsetLeft + w.el.offsetWidth / 2, w.el.offsetTop + w.el.offsetHeight / 2]);
+      const xs = pos.map(p => p[0]), ys = pos.map(p => p[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      b.words.forEach((w, i) => {
+        const xn = x1 > x0 ? (pos[i][0] - x0) / (x1 - x0) : .5, yn = y1 > y0 ? (pos[i][1] - y0) / (y1 - y0) : .5;
+        const n = b.k * 101 + i * 7.31, jit = .08 * rnd(n);
+        // the order in which words go: the end of each line the wind blows to first; on the way in the far end lands first,
+        // so no word ever has to fly through another (oR: for a wind to the right, oL: for a wind to the left)
+        w.oR = Math.min(1, .7 * (1 - xn) + .22 * (1 - yn) + jit);
+        w.oL = Math.min(1, .7 * xn + .22 * (1 - yn) + jit);
+        const left = bx + w.el.offsetLeft;
+        const toR = W - left + 60, toL = left + w.el.offsetWidth + 60;
+        w.out = (WIND > 0 ? toR : toL) + 220 * rnd(n + 1);   // far enough to leave the page on the side the wind blows to
+        w.in = (WIND > 0 ? toL : toR) + 180 * rnd(n + 4);    // and to come in from beyond the side it comes from
+        w.dy = DY * (-.25 + 1.25 * rnd(n + 2));
+        w.rot = (w.btn ? .35 : 1) * (-7 + 30 * rnd(n + 3));
+        w.ph = rnd(n + 5) * 6.283;
+      });
+    });
+  };
+  // How a word travels. 'lean': it leans into its flight, like grass in the wind; 'turn': it tumbles a little; 'flat': it only
+  // moves. A browser that draws without a graphics chip pays dearly for every word that is turned, so the words lean.
+  const FLY = 'lean';
+  const SHRINK = .42;              // a word carried off gets smaller, as if into the distance (and is cheaper to draw on the way)
+  const flyMode = () => FLY;
+  const wordT = (m, x, y, k, s) => `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)` + (m === 'turn' ? ` rotate(${k.toFixed(2)}deg)` : m === 'lean' ? ` skewX(${k.toFixed(2)}deg)` : '') + ` scale(${s.toFixed(3)})`;
+  // a word e of the way (0 to 1) from its place to "far" px away: picked up slowly, then carried off faster and faster,
+  // lifted a little as it goes. Played backwards it is a word that slows down and settles into its place.
+  const flight = (m, w, e, far) => {
+    if (e <= 0) return wordT(m, 0, 0, 0, 1);
+    const k = m === 'turn' ? Math.sign(far) * w.rot * e ** 1.2 : -WIND * (w.btn ? 5 : 13) * Math.min(1, e * 2.4);
+    return wordT(m, far * e ** 2.05, -(e ** 1.3) * w.dy + Math.sin(e * 5.2 + w.ph) * 7 * e, k, 1 - SHRINK * e ** 1.15);
+  };
+  // each word gets two ready-made animations, both as long as one sail. "out": it waits its turn, then blows off the edge the
+  // wind blows to (the left) in the first gust, gone before the boat is halfway. "in": it waits beyond the other edge, then
+  // blows in and lands as the boat does. Only one text is in the air at a time. Sailing back plays them the other way round:
+  // the text leaves the way it came and the earlier text returns.
+  const NF = 12, TIMES = [.1, .36, .5, .12, .38];   // out: spread of the starts, length of a flight; in: first start, spread, length
+  const mk = (el, kf) => new Animation(new KeyframeEffect(el, kf, { duration: TS, fill: 'both', easing: 'linear' }), document.timeline);
+  const buildWords = () => {
+    const m = flyMode(), REST = wordT(m, 0, 0, 0, 1), [OUT0, OUTF, IN0, IND, INF] = TIMES;
+    blocks.forEach(b => b.words.forEach(w => {
+      if (w.aOut) { w.aOut.cancel(); w.aIn.cancel(); w.aOut = w.aIn = null; }
+      if (reduce) return;
+      const oOut = WIND > 0 ? w.oR : w.oL, oIn = WIND > 0 ? w.oL : w.oR;
+      const d0 = OUT0 * oOut, out = [{ offset: 0, transform: REST }];
+      if (d0 > .002) out.push({ offset: d0, transform: REST });
+      for (let i = 1; i <= NF; i++) out.push({ offset: Math.min(1, d0 + OUTF * i / NF), transform: flight(m, w, i / NF, WIND * w.out) });
+      out.push({ offset: 1, transform: flight(m, w, 1, WIND * w.out) });
+      const d1 = IN0 + IND * (1 - oIn), inn = [{ offset: 0, transform: flight(m, w, 1, -WIND * w.in) }];
+      for (let i = 0; i <= NF; i++) inn.push({ offset: Math.min(1, d1 + INF * i / NF), transform: flight(m, w, 1 - i / NF, -WIND * w.in) });
+      inn.push({ offset: 1, transform: REST });
+      w.aOut = mk(w.el, out); w.aIn = mk(w.el, inn);
+    }));
+  };
+
+  // ---- the wind: long lines that stream across the sky all the time, the way a wind map draws them. Each line is an element
+  // of its own that the browser moves along its path by itself, so the script does no work per frame. The lines are drawn
+  // over everything that stands still, which lets the text and the sea stay one flat picture underneath (a browser without a
+  // graphics chip redraws the whole window for every frame, and every extra layer costs it time). Each line fades out before
+  // it reaches the text and comes back beyond it. When the boat sails, the whole field races ahead by exactly one field's
+  // width while its lines stretch into streaks; a second copy of the field, already fitted to the text of the next port,
+  // blows in behind it and stays.
+  const wind = (() => {
+    const box = $('.windbox', voy), air = $('.air', voy), tiles = $$('.air > div', voy);
+    box.style.transform = WIND < 0 ? 'scaleX(-1)' : '';   // the field is laid out for a wind to the right; a mirror turns it round
+    // a line's path uses "translate" and "rotate", which leaves "transform" free for its stretch in a gust
+    const own = !!(window.CSS && CSS.supports && CSS.supports('translate', '1px 1px') && CSS.supports('rotate', '1rad'));
+    const SPEED = [50, 130];                // how fast the lines drift at rest, in px a second
+    const PIV = .72;                        // the brightest point of a line, as a share of its length: it turns and stretches about it
+    const CLEAR = [{ opacity: 1 }, { opacity: 1 }];
+    let lines = [], stretch = [], surge = [null, null], P = 0, on = true, dur = TS, cur = 0, blown = false;
+    const at = (x, y, th) => own ? { translate: `${x.toFixed(1)}px ${y.toFixed(1)}px`, rotate: `${th.toFixed(4)}rad` }
+      : { transform: `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${th.toFixed(4)}rad)` };
+    const park = (i, x) => { tiles[i].style.transform = x ? `translate(${x}px,0)` : ''; };
+    const clear = () => {
+      for (const ln of lines) { for (const a of ln.drift) a.cancel(); for (const a of ln.fade) a.cancel(); }
+      for (const a of stretch) a.cancel();
+      for (const a of surge) if (a) a.cancel();
+      tiles.forEach((t, i) => { t.textContent = ''; park(i, 0); });
+      lines = []; stretch = []; surge = [null, null]; cur = 0; blown = false;
+    };
+    // motion paused: each line shows as much as its place allows at this port
+    const rest = p => { if (reduce) for (const ln of lines) ln.els[0].style.opacity = ln.ops[p][ln.spot].toFixed(2); };
+    // the lines rest while the voyage is out of sight
+    const run = go => { on = go; for (const ln of lines) for (const a of [...ln.drift, ...ln.fade]) { if (go) a.play(); else a.pause(); } };
+    // zones: for each port, the boxes of its text on the stage
+    const size = zones => {
+      clear();
+      const w = W, h = Math.max(40, Math.ceil(yw - A - 8 * U));     // the sky, down to just above the crests of the waves
+      if (WIND < 0) zones = zones.map(zs => zs.map(z => [w - z[2], z[1], w - z[0], z[3]]));   // in the mirrored field
+      box.style.width = w + 'px'; box.style.height = h + 'px';
+      // few, long lines: each one is a layer of its own
+      const short = (small ? 44 : 110) * U, long = (small ? 110 : 300) * U;
+      // very large screens get a few lines less: there every line is a lot of pixels to draw
+      const big = w * h * (window.devicePixelRatio || 1) ** 2 > 6e6;
+      const full = small ? Math.max(18, Math.min(40, Math.round(w * h / 7000))) : Math.max(24, Math.min(big ? 46 : 64, Math.round(w * h / (17000 * U * U))));
+      const STRETCH = small ? 3.4 : 2.6;      // how much longer the lines get at the height of a gust
+      const ramp = (small ? 50 : 96) * U, mx = (small ? 4 : 12) * U, my = (small ? 5 : 10) * U, floor = (small ? 16 : 26) * U;
+      // a line's way across: from beyond the left edge to beyond the right, along a gently waving stream
+      const track = (y, len) => {
+        const xa = -(1 - PIV) * len - 30, xb = w + PIV * len + 30, steps = Math.ceil((xb - xa) / 40), path = [];
+        for (let q = 0; q <= steps; q++) {
+          const x = xa + (xb - xa) * q / steps, th = .2 * Math.sin(x / 310 + y / 220 + 1.3) + .07 * Math.sin(x / 130 - y / 90 + .4);
+          path.push([x, y, th]);
+          y += Math.tan(th) * (xb - xa) / steps;
+        }
+        return path;
+      };
+      // how clearly a line shows along its way at each port: fully in open sky, not at all where there is text to read,
+      // and it thins out where it dips towards the water
+      const shows = (path, len) => zones.map(zs => path.map(([x, y, th]) => {
+        const c = Math.cos(th), e = Math.abs(Math.sin(th)) * .7 * PIV * len + 2;
+        const l = x - .7 * PIV * len * c, r = x + .7 * (1 - PIV) * len * c;
+        let o = clamp01((h - 2 - y - e) / floor);
+        for (const z of zs) {
+          const dx = Math.max(0, z[0] - mx - r, l - z[2] - mx), dy = Math.max(0, z[1] - my - y - e, y - e - z[3] - my);
+          o = Math.min(o, smooth(clamp01(Math.hypot(dx, dy) / ramp)));
+        }
+        return o;
+      }));
+      // the lines are spread by how open the sky is at their height: more of them where more of the way across is free,
+      // and fewer of them in all where the text leaves little sky
+      const ROWS = 40, span = Math.max(8, h - 34 * U), cum = [0];
+      for (let k = 0; k < ROWS; k++) {
+        const ops = shows(track((k + .5) / ROWS * span, (short + long) / 2), (short + long) / 2);
+        cum.push(cum[k] + Math.max(.03, ops.reduce((s, o) => s + o.reduce((a, b) => a + b, 0) / o.length, 0) / ops.length));
+      }
+      const rowAt = u => {
+        const t = u * cum[ROWS];
+        let k = 0;
+        while (k < ROWS - 1 && cum[k + 1] < t) k++;
+        return (k + (t - cum[k]) / (cum[k + 1] - cum[k])) / ROWS * span;
+      };
+      const n = Math.max(6, Math.round(full * Math.min(1, cum[ROWS] / ROWS * 1.6)));
+      P = w + long + 60; dur = TS;
+      park(1, -P);                            // the second copy of the field waits out of sight
+      // the lines stretch with the speed of the gust, which follows the pace of the boat
+      const grow = [];
+      for (let i = 0; i <= 16; i++) {
+        const u = i / 16, u0 = Math.max(0, u - .02), u1 = Math.min(1, u + .02), v = Math.min(1, (PACE(u1) - PACE(u0)) / (u1 - u0) / 2.45);
+        grow.push({ offset: u, transform: `scaleX(${(i % 16 ? 1 + (STRETCH - 1) * v : 1).toFixed(3)})` });
+      }
+      const now = document.timeline.currentTime ?? performance.now();
+      for (let j = 0; j < n; j++) {
+        const len = Math.round(short + (long - short) * rnd(j * 3.71 + 1) ** 1.4), v = (SPEED[0] + (SPEED[1] - SPEED[0]) * rnd(j * 5.13 + 2)) * U;
+        const kind = j % 5 === 4 ? 'c' : j % 2 ? 'b' : 'a', phase = rnd(j * 7.77 + 3);
+        const path = track(rowAt((j + rnd(j * 2.3 + 4)) / n), len), steps = path.length - 1, kf = [], kq = [];
+        path.forEach(([x, y, th], q) => {
+          if (q % 3 === 0 || q === steps) { kf.push({ offset: q / steps, ...at(x - PIV * len, y - 1, th) }); kq.push(q); }
+        });
+        const ops = shows(path, len);
+        if (Math.max(...ops.map(o => Math.max(...o))) < .15) continue;   // never in open sky, at any port: leave it out
+        const fkf = ops.map(o => Math.min(...o) > .985 ? null : simplify(steps, [o], [.02]).map(i => ({ offset: i / steps, opacity: +o[i].toFixed(3) })));
+        const fades = fkf.some(Boolean), T = (w + len + 60) / v * 1000, here = Math.round(phase * (kf.length - 1));
+        const ln = { ops, fkf, spot: kq[here], els: [], drift: [], fade: [] };
+        for (const tile of reduce ? [tiles[0]] : tiles) {
+          const el = document.createElement('i');
+          el.className = kind; el.style.width = len + 'px';
+          tile.append(el); ln.els.push(el);
+          if (reduce) {                                     // motion paused: the lines stand still
+            const { offset, ...spot } = kf[here];
+            Object.assign(el.style, spot);
+            continue;
+          }
+          const an = el.animate(kf, { duration: T, iterations: Infinity, easing: 'linear' });
+          an.startTime = now - phase * T;                   // both copies of the field move as one
+          ln.drift.push(an);
+          if (fades) {
+            const f = el.animate(fkf[port] || CLEAR, { duration: T, iterations: Infinity, easing: 'linear' });
+            f.startTime = now - phase * T;                  // and a line's fading keeps step with its travel
+            ln.fade.push(f);
+          }
+          if (own) stretch.push(new Animation(new KeyframeEffect(el, grow, { duration: TS, easing: 'linear' }), document.timeline));
+        }
+        lines.push(ln);
+      }
+      rest(port);
+      if (reduce) return;
+      surge = [1, -1].map(d => new Animation(new KeyframeEffect(air, [{ transform: 'translate3d(0,0,0)' },
+        { transform: `translate3d(${d * P}px,0,0)` }], { duration: TS, easing: 'cubic-bezier(.3,.05,.2,1)', fill: 'forwards' }), document.timeline));
+      run(on);
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => run(es[es.length - 1].isIntersecting)).observe(stage);
+    return {
+      size, rest, stop: clear,
+      gust: (dir, T, to) => {
+        const a = surge[dir > 0 ? 0 : 1];
+        if (!a) return;
+        for (const g of surge) g.cancel();
+        const next = 1 - cur;
+        for (const ln of lines) if (ln.fade.length) ln.fade[next].effect.setKeyframes(ln.fkf[to] || CLEAR);   // the field that blows in fits the next text
+        park(cur, 0); park(next, -dir * P);   // it waits on the side the wind comes from
+        if (T !== dur) { dur = T; for (const g of surge) g.effect.updateTiming({ duration: T }); for (const g of stretch) g.effect.updateTiming({ duration: T }); }
+        a.play();
+        for (const g of stretch) { g.cancel(); g.play(); }
+        blown = true;
+      },
+      // the sail is over: the field that blew in stays, the other one waits out of sight for the next sail
+      settle: () => {
+        if (!blown) return;
+        blown = false;
+        park(1 - cur, 0); park(cur, -P); cur = 1 - cur;
+        for (const g of surge) g.cancel();
+      }
+    };
+  })();
+
+  // ---- the scene
+  // the sea's surface is one smooth sine wave: a trough at the start, then a crest or a trough at each stop, so the boat rests level
+  const yAt = s => yw + A * Math.cos(Math.PI * (s - R[0]) / L);
+  const camAt = c => Wd > W ? Math.min(Wd - W, Math.max(0, c + (1 - HX) * bw + gap - aheadX)) : 0;   // the port ahead stays at aheadX on the screen
+  const cueIdx = p => p < 1 ? 0 : p < 4 ? 1 : 2;
+  // everything that moves with the boat, for the boat at f (0 to 4), as numbers
+  const poseN = (f, lean) => {
+    const c = R[0] + f * L, y = yAt(c), cam = camAt(c);
+    return [c, y, Math.atan((yAt(c + 2) - yAt(c - 2)) / 4) * 30 + (lean || 0), cam, f, c - cam];   // the boat follows the wave, softened
+  };
+  // the boat is placed on the screen, not on the sea: where the sea is wider than the screen, the view's own travel is taken off
+  const poseCss = ([c, y, tilt, cam, f, sx]) => ({
+    boat: `translate3d(${(sx - HX * bw).toFixed(2)}px,${(y - bh * .96).toFixed(2)}px,0) rotate(${tilt.toFixed(3)}deg)`,
+    world: `translate3d(${(-cam).toFixed(2)}px,0,0)`,
+    bar: `scaleX(${(f / 4).toFixed(5)})`
+  });
+  const movers = [['boat', boat, [5, 1, 2], [.2, .2, .05]], ['world', world, [3], [.2]], ['bar', bar, [4], [.0004]]];
+  const legT = s => `translate3d(${(s * LW).toFixed(2)}px,0,0)`;
+  // keep only the samples that straight lines between them cannot stand in for, each channel within its tolerance
+  const simplify = (n, ch, tol) => {
+    const keep = new Uint8Array(n + 1), todo = [0, n];
+    keep[0] = keep[n] = 1;
+    while (todo.length) {
+      const b = todo.pop(), a = todo.pop();
+      let worst = 1, at = -1;
+      for (let i = a + 1; i < b; i++) {
+        const u = (i - a) / (b - a);
+        for (let c = 0; c < ch.length; c++) {
+          const v = ch[c], e = Math.abs(v[a] + (v[b] - v[a]) * u - v[i]) / tol[c];
+          if (e > worst) { worst = e; at = i; }
+        }
+      }
+      if (at > 0) { keep[at] = 1; todo.push(a, at, at, b); }
+    }
+    const out = [];
+    for (let i = 0; i <= n; i++) if (keep[i]) out.push(i);
+    return out;
+  };
+  // the sail from port a to port b, ready to play: where the boat, the sea and the course are at each moment
+  const NS = 96, ready = new Map();
+  const tripAnims = (a, b) => {
+    const key = a + '>' + b;
+    if (ready.has(key)) return ready.get(key);
+    const dir = Math.sign(b - a), P = [];
+    for (let i = 0; i <= NS; i++) {
+      const u = i / NS, u0 = Math.max(0, u - .012), u1 = Math.min(1, u + .012), v = (PACE(u1) - PACE(u0)) / (u1 - u0);
+      P.push(poseN(a + (b - a) * PACE(u), i === NS ? 0 : dir * LEAN * Math.min(1, v / 2.4)));
+    }
+    const list = movers.filter(m => m[0] !== 'world' || Wd > W).map(([k, el, ch, tol]) =>
+      mk(el, simplify(NS, ch.map(c => P.map(v => v[c])), tol).map(j => ({ offset: j / NS, transform: poseCss(P[j])[k] }))));
+    // the solid course behind the boat: each leg of it lies ready under a box that slides along with the boat and uncovers
+    // it, so nothing has to be redrawn while the boat sails
+    for (let i = Math.min(a, b); i < Math.max(a, b); i++) {
+      const r = P.map(v => Math.min(1, Math.max(0, (v[0] - R[i]) / L))), keep = simplify(NS, [r], [.2 / L]);
+      list.push(mk(legs[i].el, keep.map(j => ({ offset: j / NS, transform: legT(r[j] - 1) }))),
+                mk(legs[i].inn, keep.map(j => ({ offset: j / NS, transform: legT(1 - r[j]) }))));
+    }
+    ready.set(key, list);
+    return list;
+  };
+
+  // ---- at rest: everything in its place for the port the boat is at
+  const placeCue = () => {
+    const c = R[0] + port * L, cw = cueWs[cueIdx(port)];
+    // the scroll cue sits above the boat
+    const cx = Math.min(W - gx - cw, Math.max(gx, Math.min(c - cw / 2, c + (1 - HX) * bw + gap - (small ? 12 : 18) * U - cw) - camAt(c)));
+    cueText.textContent = CUE[cueIdx(port)];
+    cue.style.transform = `translate3d(${cx.toFixed(1)}px,${(yAt(c) - bh * .96 - GAPC - cueH).toFixed(1)}px,0)`;
+    cue.classList.toggle('hid', cueLate && port < 1);
+    cue.classList.remove('gone');
+  };
+  const mark = p => stops.forEach((st, i) => {
+    st.classList.toggle('on', i === p - 1); st.classList.toggle('past', i < p - 1);
+    st.setAttribute('aria-current', i === p - 1 ? 'step' : 'false');
+  });
+  // At rest only the boat is a layer of its own: the sea, the course and the text are part of the page itself.
+  const place = () => {
+    const at = poseN(port), p = poseCss(at);
+    boat.style.transform = p.boat; bar.style.transform = p.bar;
+    world.style.transform = at[3] ? `translate(${(-at[3]).toFixed(2)}px,0)` : '';
+    legs.forEach((g, i) => {                  // the course is solid as far as the boat has come
+      g.el.style.transform = i < port ? '' : `translate(${(-LW).toFixed(2)}px,0)`;
+      g.inn.style.transform = i < port ? '' : `translate(${LW.toFixed(2)}px,0)`;
+    });
+    blocks.forEach(b => { b.el.style.visibility = b.k === port ? '' : 'hidden'; });
+    intro.classList.toggle('off', port > 0);
+    cards.forEach((cd, i) => cd.classList.toggle('on', i === port - 1));
+    mark(port); placeCue(); wind.rest(port);
+  };
+  // a ring spreads from the port the boat has just reached
+  let ringAn = null;
+  const ringOff = () => { if (ringAn) { ringAn.cancel(); ringAn = null; } };
+  const ringAt = p => {
+    ringOff();
+    if (reduce || p < 1) return;
+    const x = B[p - 1] * Wd, t = `translate3d(${(x - camAt(R[p])).toFixed(1)}px,${yAt(x).toFixed(1)}px,0)`;
+    ringAn = ring.animate([{ transform: t + ' scale(1)', opacity: .75 }, { transform: t + ' scale(3.6)', opacity: 0 }],
+      { duration: 1100, easing: 'cubic-bezier(.2,.6,.3,1)' });
+  };
+
+  // ---- one sail
+  const sailing = () => !!trip || performance.now() - restAt < DWELL;   // under way, or only just arrived
+  const atTop = () => scrollY <= 2;
+  const wants = dir => dir > 0 ? port < 4 : port > 0;
+  const setHold = () => {
+    root.classList.toggle('hold', pinned && atTop() && (port < 4 || sailing()));
+    voy.dataset.port = port; voy.dataset.sail = trip ? '1' : '0';   // where the boat is, for anyone looking from outside
+  };
+  const arrive = () => {
+    const tr = trip;
+    if (!tr) return;
+    trip = null;
+    clearTimeout(tr.mid); clearTimeout(tr.end);
+    place(); wind.settle();            // the resting styles first, then the animations go: nothing jumps
+    tr.all.forEach(a => a.cancel());
+    ringAt(port);
+    restAt = performance.now();
+    setHold(); setTimeout(setHold, DWELL + 20);
+    if (pending !== null) { const p = pending; pending = null; setTimeout(() => { if (!trip) sail(p); }, DWELL + 60); }
+  };
+  const sail = to => {
+    to = Math.max(0, Math.min(4, to));
+    if (!pinned) return false;
+    if (trip) { pending = to === trip.to ? null : to; return true; }
+    if (to === port) return false;
+    const from = port, dir = Math.sign(to - from), n = Math.abs(to - from);
+    port = to;
+    if (reduce) { place(); restAt = performance.now(); setHold(); return true; }
+    const T = Math.min(2300, TS + 360 * (n - 1));
+    const main = tripAnims(from, to), text = [];
+    for (const w of blocks[from].words) text.push(dir > 0 ? w.aOut : w.aIn);
+    for (const w of blocks[to].words) text.push(dir > 0 ? w.aIn : w.aOut);
+    for (const an of main) { an.effect.updateTiming({ duration: T }); an.playbackRate = 1; an.play(); }
+    for (const an of text) { an.effect.updateTiming({ duration: T }); an.playbackRate = dir; an.play(); }
+    blocks[to].el.style.visibility = '';
+    cue.classList.add('gone'); ringOff();
+    stops.forEach((st, i) => { st.classList.remove('on'); st.classList.toggle('past', i < Math.min(from, to) - (dir > 0 ? 0 : 1)); });
+    wind.gust(dir, T, to);
+    const tr = trip = { from, to, T, all: [...main, ...text] };
+    tr.mid = setTimeout(() => { if (trip === tr) mark(to); }, T * .62);     // the port lights up as the boat comes in
+    tr.end = setTimeout(() => { if (trip === tr) arrive(); }, T + 80);
+    main[0].finished.then(() => { if (trip === tr) arrive(); }, () => {});
+    setHold();
+    return true;
+  };
+
+  // does every stop's text fit above the scroll cue when the boat rides a crest, and the opening text above the boat?
+  const room = () => yw - A - bh * .96 - GAPC - cueH - 12;
+  const cardsFit = () => cards.every(c => c.offsetTop + c.offsetHeight + lane <= room());
+  const introFits = () => intro.offsetTop + intro.offsetHeight <= yw - bh * .96 - 12;
+  const pts = (a, b, step) => {
+    let d = '';
+    for (let s = a; s < b; s += step) d += `${d ? 'L' : 'M'}${s.toFixed(1)} ${yAt(s).toFixed(1)}`;
+    return d + `L${b.toFixed(1)} ${yAt(b).toFixed(1)}`;
+  };
+  // two faint swell lines on the water
+  const drawSwell = () => {
+    const ps = $$('path', swell), w = Wd;
+    swell.setAttribute('width', w); swell.style.width = w + 'px';
+    [yw + A + (small ? 18 : 28) * U, yw + A + (small ? 40 : 62) * U].forEach((y0, j) => {
+      let d = '';
+      if (y0 < H - 8) for (let x = 0; x <= w; x += 6) d += `${d ? 'L' : 'M'}${x} ${(y0 + 2.4 * Math.sin((x + j * 70) / 26)).toFixed(1)}`;
+      ps[j].setAttribute('d', d);
+    });
+  };
+  // where the text of each port stands on the stage: the wind lines keep clear of these boxes
+  const textZones = () => {
+    const sr = stage.getBoundingClientRect();
+    return blocks.map(b => {
+      const box = [[1e9, 1e9, -1e9, -1e9], [1e9, 1e9, -1e9, -1e9]];
+      b.words.forEach(({ el }) => {
+        const r = el.getBoundingClientRect(), v = box[wide && el.closest('.pf') ? 1 : 0];
+        if (!r.width) return;
+        v[0] = Math.min(v[0], r.left - sr.left); v[1] = Math.min(v[1], r.top - sr.top);
+        v[2] = Math.max(v[2], r.right - sr.left); v[3] = Math.max(v[3], r.bottom - sr.top);
+      });
+      return box.filter(v => v[2] > v[0]);
+    });
+  };
+  let seen = '';
+  const measure = force => {
+    const key = stage.clientWidth + 'x' + stage.clientHeight;
+    if (!force && key === seen) return;
+    seen = key;
+    if (trip) { const tr = trip; trip = null; clearTimeout(tr.mid); clearTimeout(tr.end); tr.all.forEach(a => a.cancel()); }
+    pending = null;
+    ready.forEach(list => list.forEach(a => a.cancel())); ready.clear();
+    ringOff();
+    U = (parseFloat(getComputedStyle(root).fontSize) || 16) / 16;
+    GAPC = 14 * U;
+    nav = navBar.offsetHeight || 68;
+    voy.classList.remove('nopin', 'tight');
+    voy.classList.add('wind');
+    voy.style.setProperty('--cshift', '0px');
+    W = stage.clientWidth; H = stage.clientHeight;
+    small = W < 700; wide = W >= 1000;      // wide: the result of each stop stands large on the right
+    voy.classList.toggle('wide', wide);
+    if (small) { voy.style.removeProperty('--ts'); voy.style.removeProperty('--cw'); }
+    voy.style.setProperty('--tp', '1'); voy.style.setProperty('--ishift', '0px'); voy.style.setProperty('--hs', '1');
+    bw = boat.offsetWidth; bh = boat.offsetHeight; cueH = cue.offsetHeight;
+    cueWs = CUE.map(t => { cueText.textContent = t; return cue.offsetWidth; });
+    Wd = small ? Math.round(W * 2.1) : Math.max(W, 1100);   // on phones and tablets the sea is wider than the screen and the view follows the boat
+    gap = (small ? 30 : 50) * U;   // room between the bow and the port
+    // the boat starts in line with the text column, and the last stop sits at 91% of the sea
+    const col = $('.intro .wrap', voy), sr = stage.getBoundingClientRect(), cr = col.getBoundingClientRect(), cs = getComputedStyle(col);
+    gx = cr.left - sr.left + parseFloat(cs.paddingLeft);
+    const gr = cr.right - sr.left - parseFloat(cs.paddingRight);
+    // on phones a port's name sits to the right of its dot: keep room for the longest name, and for the last one at the end of the sea
+    const lbW = stops.map(st => $('.lb', st).offsetWidth);
+    aheadX = small ? Math.min(W * .66, W - 24 - Math.max(...lbW)) : W * .66;
+    const end = small ? Math.min(.91, (Wd - 26 - lbW[3]) / Wd) : .91;
+    const sp = Math.min(.2, Math.max(.15, (end - (gx + bw + gap) / Wd) / 4));
+    B = [end - 3 * sp, end - 2 * sp, end - sp, end];
+    R = [0, ...B.map(b => b * Wd - (1 - HX) * bw - gap)];
+    L = R[2] - R[1];
+    R[0] = R[1] - L;
+    A = Math.max(small ? 9 : 12, Math.min(L * (small ? .075 : .085), H * .035, 32 * U));
+    yw = H - (small ? 60 : Math.min(176 * U, Math.max(112 * U, H * .145))) - A;   // leave room under the wave for the port names
+    pinned = H >= 400 && W >= 300;
+    lane = (small ? 8 : 14) * U;
+    if (pinned && !small) {
+      // the text is as large as fits above the boat and the scroll cue
+      voy.style.setProperty('--cw', Math.round(gr - gx) + 'px');
+      let lo = .72, hi = 2.1;
+      const at = t => { voy.style.setProperty('--ts', t.toFixed(3)); return cardsFit(); };
+      if (!at(hi)) {
+        if (!at(lo)) pinned = false;
+        else { for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; if (at(m)) lo = m; else hi = m; } at(lo); }
+      }
+      if (pinned && !introFits()) { voy.classList.add('tight'); pinned = introFits(); }
+      if (pinned) {
+        const free = room() - lane - Math.max(...cards.map(c => c.offsetTop + c.offsetHeight));
+        voy.style.setProperty('--cshift', Math.max(0, Math.min(Math.round(90 * U), Math.round(free * .3))) + 'px');
+      }
+    } else if (pinned) {
+      if (!(cardsFit() && introFits())) { voy.classList.add('tight'); pinned = cardsFit() && introFits(); }
+      const spare = () => room() - lane - Math.max(...cards.map(c => c.offsetTop + c.offsetHeight));
+      if (pinned && !voy.classList.contains('tight')) {
+        // tall phones: the stop text grows into the room there is, as long as a clear gap stays above the boat
+        let lo = 1, hi = 1.32;
+        const at = t => { voy.style.setProperty('--tp', t.toFixed(3)); return spare() >= 40; };
+        if (!at(hi)) { for (let i = 0; i < 6; i++) { const m = (lo + hi) / 2; if (at(m)) lo = m; else hi = m; } voy.style.setProperty('--tp', lo.toFixed(3)); }
+      }
+      if (pinned) voy.style.setProperty('--cshift', Math.max(0, Math.round(spare() * .4)) + 'px');   // and sits a little lower, so it leaves no gap above the boat
+    }
+    // at the opening the boat lies in a trough of the wave. Where the scroll cue would not fit between the text and the mast,
+    // the headline gives way a little; if that is not enough, the cue waits until the first stop
+    const cueFits = () => intro.offsetTop + intro.offsetHeight <= yw + A - bh * .96 - GAPC - cueH - 4;
+    if (pinned && !small && !voy.classList.contains('tight')) {
+      let hs = 1;
+      while (!cueFits() && hs > .81) { hs -= .04; voy.style.setProperty('--hs', hs.toFixed(2)); }
+      if (!cueFits()) voy.style.setProperty('--hs', '1');
+    }
+    if (pinned) voy.style.setProperty('--ishift', Math.max(0, Math.min(Math.round((small ? 120 : 70) * U), Math.round((yw - bh * .96 - GAPC - cueH - 12 - intro.offsetTop - intro.offsetHeight) * .3))) + 'px');
+    cueLate = !cueFits();
+    if (!pinned) {   // too little room for the sailing scene: show the stops one under the other
+      voy.classList.remove('tight', 'wind', 'wide', 'pan'); voy.classList.add('nopin');
+      wind.stop();
+      blocks.forEach(b => { b.el.style.visibility = ''; b.words.forEach(w => { if (w.aOut) { w.aOut.cancel(); w.aIn.cancel(); w.aOut = w.aIn = null; } }); });
+      cards.forEach(c => c.classList.add('on')); intro.classList.remove('off');
+      port = 0; setHold();
+      return;
+    }
+    world.style.width = Wd + 'px';
+    voy.classList.toggle('pan', Wd > W);    // only where the sea is wider than the screen does it have to move
+    const surface = pts(-20, Wd + 20, 5);
+    edge.setAttribute('d', surface);
+    water.setAttribute('d', `${surface}L${Wd + 20} ${H + 20}L-20 ${H + 20}Z`);
+    ahead.setAttribute('d', pts(R[0], R[4], 3));
+    // the solid course, one leg per sail. A leg stops short of the port's dot on its way, so it can lie over the ports
+    LW = L + 4;
+    const lt = yw - A - 8, dotR = (small ? 7 : 8) * U + .5;
+    legs.forEach((g, i) => {
+      const s = g.el.style, x0 = R[i] - 2, dot = i > 0 ? B[i - 1] * Wd : -1e9;
+      s.left = x0.toFixed(2) + 'px'; s.top = lt.toFixed(2) + 'px'; s.width = LW.toFixed(2) + 'px'; s.height = (2 * A + 16).toFixed(2) + 'px';
+      let d = '', pen = false;
+      for (let x = R[i]; ; x = Math.min(R[i + 1], x + 3)) {
+        if (Math.abs(x - dot) < dotR) pen = false;
+        else { d += `${pen ? 'L' : 'M'}${(x - x0).toFixed(1)} ${(yAt(x) - lt).toFixed(1)}`; pen = true; }
+        if (x >= R[i + 1]) break;
+      }
+      g.path.setAttribute('d', d);
+    });
+    drawSwell();
+    // the port names hang just under the deepest point the hull reaches, so the boat never sits on one of them
+    const lbTop = yw + A + bh * .04 + 6 * U;
+    stops.forEach((st, i) => {
+      const x = B[i] * Wd, y = yAt(x); st.style.left = x.toFixed(1) + 'px'; st.style.top = y.toFixed(1) + 'px';
+      st.style.setProperty('--lg', small ? '' : Math.max(Math.round(9 * U), Math.round(lbTop - (y + 8 * U))) + 'px');
+    });
+    measureWords();
+    buildWords();
+    wind.size(textZones());
+    place();
+    if (!reduce) for (let p = 0; p < 4; p++) { tripAnims(p, p + 1); tripAnims(p + 1, p); }   // every sail to a next port, ready before it is asked for
+    setHold();
+  };
+  addEventListener('resize', () => measure(false));
+  addEventListener('scroll', setHold, { passive: true });
+
+  // ---- the wheel and the trackpad: the boat answers the first touch at once, and one gesture is one port, however long
+  // its momentum lasts. A mouse wheel that keeps turning sails on to the next port after a short rest at each one.
+  let wAt = -1e9, wG0 = 0, wAvg = 0, wOwn = false, wAcc = 0, wTop = true;
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || !pinned) return;
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1;
+    const now = performance.now(), dy = e.deltaY * unit, mag = Math.abs(dy), dir = Math.sign(dy);
+    // a pause, or a sudden harder push well into a gesture, starts a new gesture (timed by when the wheel moved, not by
+    // when the page got round to hearing of it)
+    const ts = e.timeStamp || now;
+    const fresh = ts - wAt > 180 || (mag >= 30 && mag > wAvg * 2.2 && ts - wG0 > 280);
+    wAt = ts;
+    if (fresh) { wG0 = ts; wAvg = mag; wOwn = false; wAcc = 0; wTop = atTop(); }
+    else wAvg = wAvg * .7 + mag * .3;
+    if (mag <= Math.abs(e.deltaX * unit)) return;                  // a sideways swipe
+    if (wOwn) {                                                    // the rest of a gesture that already moved the boat
+      if (!trip && (e.deltaMode || mag >= 50) && now - restAt > CHAIN) {
+        if (wants(dir)) { e.preventDefault(); sail(port + dir); return; }
+        wOwn = false; return;                                      // at the last port the page scrolls on
+      }
+      e.preventDefault(); return;
+    }
+    if (!atTop()) return;                                          // further down the page: normal scrolling
+    if (!wTop) { e.preventDefault(); return; }                     // a scroll up from the results stops at the top; the next one sails
+    if (sailing()) { e.preventDefault(); wOwn = true; return; }    // the boat finishes its sail first
+    if (!wants(dir)) { if (dir < 0) e.preventDefault(); return; }   // at the last port a scroll down moves the page on
+    e.preventDefault();
+    wAcc += dy;
+    if (Math.abs(wAcc) >= 20) { wOwn = true; sail(port + Math.sign(wAcc)); }
+  }, { passive: false });
+  // ---- touch: one swipe, one port; the boat sets off as soon as the finger has clearly moved
+  let t0 = null;
+  const tappable = el => el && el.closest && el.closest('a,button,input,textarea,select,label');
+  addEventListener('touchstart', e => {
+    t0 = null;
+    if (e.touches.length !== 1 || !pinned) return;
+    const p = e.touches[0];
+    t0 = { x: p.clientX, y: p.clientY, hold: root.classList.contains('hold'), top: atTop(), done: false };
+    if (t0.hold && e.cancelable && !tappable(e.target)) e.preventDefault();   // backs up touch-action: none
+  }, { passive: false });
+  addEventListener('touchmove', e => {
+    if (!t0) return;
+    if (e.touches.length !== 1) { t0 = null; return; }
+    const p = e.touches[0], dy = t0.y - p.clientY, dx = t0.x - p.clientX, dir = Math.sign(dy);   // dy above 0: the finger moves up
+    const back = !t0.hold && t0.top && dy < 0 && port > 0;         // at the last port, pulling the page down sails back
+    if ((t0.hold || back || t0.done) && e.cancelable) e.preventDefault();
+    if (t0.done || !(t0.hold || back)) return;
+    if (Math.abs(dy) < Math.max(12, H * .02) || Math.abs(dy) < Math.abs(dx) * 1.2) return;
+    t0.done = true;
+    if (wants(dir)) sail(port + dir);
+  }, { passive: false });
+  const lift = () => { t0 = null; };
+  addEventListener('touchend', lift, { passive: true });
+  addEventListener('touchcancel', lift, { passive: true });
+  // ---- keys: one press, one port; at the last port the page scrolls on as usual
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || !pinned) return;
+    const k = e.key, t = e.target;
+    if (t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
+    if (k === 'Home') { e.preventDefault(); goTo(-1); return; }    // back to the top: the page and the boat
+    if (!atTop()) return;                                          // further down the page, keys scroll the page as usual
+    if (k === 'End') { e.preventDefault(); scrollTo({ top: document.documentElement.scrollHeight, behavior: how() }); return; }
+    if (k === ' ' && t.closest && t.closest('button,a')) return;
+    const dir = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) ? 1 : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) ? -1 : 0;
+    if (!dir) return;
+    if (dir > 0 && port >= 4) { e.preventDefault(); if (!trip) $('#results').scrollIntoView({ behavior: how() }); return; }   // from the last port on to the results
+    if (dir < 0 && port <= 0 && !trip) return;
+    e.preventDefault();
+    sail(port + dir);
+  });
+  const goTo = i => {               // -1 = the opening, 0 to 3 = the four stops
+    if (!pinned) { (i < 0 ? voy : cards[i]).scrollIntoView({ behavior: how() }); return; }
+    if (!atTop()) scrollTo({ top: 0, behavior: how() });
+    sail(i + 1);
+  };
+  stops.forEach((st, i) => st.addEventListener('click', () => goTo(i)));
+  $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(+a.dataset.go); }));
+  cue.addEventListener('click', () => {
+    if (pinned && port < 4) sail(port + 1);
+    else if (!trip) $('#results').scrollIntoView({ behavior: how() });
+  });
+
+  // ---- the switch that pauses all motion (and plays it again)
+  const motionBtn = $('.motion', voy);
+  const showMotion = () => {
+    motionBtn.setAttribute('aria-pressed', String(!reduce));
+    $('span', motionBtn).textContent = reduce ? 'Play motion' : 'Pause motion';
+  };
+  if (!canAnimate) motionBtn.hidden = true;
+  if (asksLess) motionBtn.classList.add('asks');
+  motionBtn.addEventListener('click', () => {
+    paused = !paused; reduce = paused || !canAnimate;
+    root.classList.toggle('still', reduce);
+    try { sessionStorage.setItem('tw-motion', paused ? 'off' : 'on'); } catch (e) { /* no storage here */ }
+    showMotion(); measure(true);
+  });
+  showMotion();
+
+  // ---- logo picker
+  // wide screens: the story sits beside the logos, in a box of the same size. Phones: it opens right under the tapped row.
+  const tiles = $$('.tile'), stories = $$('.story'), pp = $('.pp'), tileBox = $('.tiles'), panel = $('.pp > [aria-live]');
+  const phone = matchMedia('(max-width: 700px)'), beside = matchMedia('(min-width: 901px)');
+  let current = null;
+  const place2 = () => {
+    const i = tiles.findIndex(t => t.dataset.k === current);
+    if (phone.matches && i >= 0) tiles[Math.min(tiles.length - 1, i | 1)].after(panel);
+    else if (panel.parentElement !== pp) pp.append(panel);
+  };
+  const pick = (key, tapped) => {
+    if (tapped && phone.matches && key === current) key = null;   // a second tap closes it
+    current = key;
+    tiles.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.k === key)));
+    stories.forEach(s => s.classList.toggle('on', s.dataset.k === key));
+    place2();
+    if (tapped && key && phone.matches) {
+      const r = panel.getBoundingClientRect();
+      if (r.bottom > innerHeight || r.top < nav) panel.scrollIntoView({ block: r.height > innerHeight - nav ? 'start' : 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    }
+  };
+  // The story box is exactly as tall as the block of logos. Each story's type is set as large as fits that box, so a short
+  // story fills it as well as a long one; only when the longest story cannot fit at the smallest size do both blocks grow.
+  let fitKey = '';
+  const fitStories = force => {
+    const key = pp.clientWidth + '/' + phone.matches + beside.matches;
+    if (!force && key === fitKey) return;
+    fitKey = key;
+    stories.forEach(s => s.style.removeProperty('--fs'));
+    panel.style.minHeight = '';
+    if (phone.matches) return;
+    const LO = .9, HI = 1.2;
+    pp.classList.add('fitting');
+    const at = (s, v) => { s.style.setProperty('--fs', v.toFixed(3)); return s.offsetHeight; };
+    const target = beside.matches ? tileBox.offsetHeight : 0;
+    const box = Math.max(target, ...stories.map(s => at(s, beside.matches ? LO : .96)));
+    stories.forEach(s => {
+      if (at(s, HI) <= box) return;
+      let lo = LO, hi = HI;
+      for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; if (at(s, m) <= box) lo = m; else hi = m; }
+      at(s, lo);
+    });
+    pp.classList.remove('fitting');
+    panel.style.minHeight = box + 'px';
+  };
+  tiles.forEach(t => {
+    const key = t.dataset.k;
+    t.addEventListener('click', () => pick(key, true));
+    t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !phone.matches) pick(key); });
+  });
+  if (!phone.matches) pick('cordstrap');
+  phone.addEventListener('change', () => { if (!phone.matches && !current) pick('cordstrap'); else place2(); fitStories(true); });
+  if (phone.matches || matchMedia('(hover: none)').matches) $('#pickhint').textContent = 'Tap a logo to see the goal, the result and what they say.';
+  addEventListener('resize', () => fitStories(false));
+
+  measure(true); fitStories(true);
+  if (document.fonts) document.fonts.ready.then(() => { measure(true); fitStories(true); });
+}
+</script>
 </body>
 </html>
