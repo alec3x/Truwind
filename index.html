@@ -653,8 +653,10 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
   const measureWords = () => {
     const DY = (small ? 26 : 54) * U, sx = stage.getBoundingClientRect().left;
     blocks.forEach(b => {
-      const bx = b.el.getBoundingClientRect().left - sx;   // where the block sits on the stage (its own box never moves)
-      const pos = b.words.map(w => [w.el.offsetLeft + w.el.offsetWidth / 2, w.el.offsetTop + w.el.offsetHeight / 2]);
+      // measured on the screen, not with offsetLeft: while the opening lines still rise into place each line is a word's
+      // offsetParent, which made the words of the headline fly too short a way and hang on screen (Alec, 9 Dec)
+      const rs = b.words.map(w => w.el.getBoundingClientRect());
+      const pos = rs.map(r => [r.left + r.width / 2, r.top + r.height / 2]);
       const xs = pos.map(p => p[0]), ys = pos.map(p => p[1]);
       const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
       b.words.forEach((w, i) => {
@@ -664,7 +666,7 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
         // so no word ever has to fly through another (oR: for a wind to the right, oL: for a wind to the left)
         w.oR = Math.min(1, .7 * (1 - xn) + .22 * (1 - yn) + jit);
         w.oL = Math.min(1, .7 * xn + .22 * (1 - yn) + jit);
-        const left = bx + w.el.offsetLeft;
+        const left = rs[i].left - sx;
         const toR = W - left + 60, toL = left + w.el.offsetWidth + 60;
         w.out = (WIND > 0 ? toR : toL) + 220 * rnd(n + 1);   // far enough to leave the page on the side the wind blows to
         w.in = (WIND > 0 ? toL : toR) + 180 * rnd(n + 4);    // and to come in from beyond the side it comes from
