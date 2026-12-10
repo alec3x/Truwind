@@ -377,7 +377,7 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
       <div class="intro">
         <div class="wrap">
           <h1><span>Turning board-level</span><span>growth ambition</span><span>into <span class="ac">frontline action.</span></span></h1>
-          <p class="sub">For PE firms and business leaders whose growth target is ahead of their organization. I get on board with your team, find out what’s really holding growth back, and help fix it together, so your sales and marketing teams keep delivering after I leave.</p>
+          <p class="sub">PE firms and business leaders often set growth targets ahead of the organization that must deliver them. I get on board with your team, find out what’s really holding growth back, and fix it together. I make the ambition real for your sales and marketing teams, so they get it, own it, do it.</p>
           <div class="row">
             <a class="btn p" href="#contact">Let’s talk</a>
           </div>
@@ -1094,6 +1094,9 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
     yw = H - (small ? 60 : Math.min(176 * U, Math.max(112 * U, H * .145))) - A;   // leave room under the wave for the port names
     pinned = H >= 400 && W >= 300;
     lane = (small ? 8 : 14) * U;
+    const cueFits = (gap = 4) => intro.offsetTop + intro.offsetHeight <= yw + A - bh * .96 - GAPC - cueH - gap;
+    const AIR = 40 * U;
+    let hs0 = 1;
     if (pinned && !small) {
       // the text is as large as fits above the boat and the scroll cue
       voy.style.setProperty('--cw', Math.round(gr - gx) + 'px');
@@ -1103,7 +1106,12 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
         if (!at(lo)) pinned = false;
         else { for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; if (at(m)) lo = m; else hi = m; } at(lo); }
       }
-      if (pinned && !introFits()) { voy.classList.add('tight'); pinned = introFits(); }
+      // where the opening is too tall, the headline first gives way a little so it keeps its three lines (Alec, 10 Dec);
+      // only if the scroll cue still has no clear air above it does the compact opening take over
+      if (pinned && !introFits()) {
+        while (!cueFits(AIR) && hs0 > .73) { hs0 -= .04; voy.style.setProperty('--hs', hs0.toFixed(2)); }
+        if (!cueFits(AIR * .9)) { hs0 = 1; voy.style.setProperty('--hs', '1'); voy.classList.add('tight'); pinned = introFits(); }
+      }
       if (pinned) {
         const free = room() - lane - Math.max(...cards.map(c => c.offsetTop + c.offsetHeight));
         voy.style.setProperty('--cshift', Math.max(0, Math.min(Math.round(90 * U), Math.round(free * .3))) + 'px');
@@ -1122,12 +1130,10 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
     // at the opening the boat lies in a trough of the wave. Where the scroll cue would not fit between the text and the mast,
     // the headline gives way a little; if that is not enough, the cue waits until the first stop
     // the headline also gives way to leave clear air between the button and the cue, so they never read as one stack (Alec, 10 Dec)
-    const cueFits = (gap = 4) => intro.offsetTop + intro.offsetHeight <= yw + A - bh * .96 - GAPC - cueH - gap;
-    const AIR = 40 * U;
     if (pinned && !small && !voy.classList.contains('tight')) {
-      let hs = 1;
+      let hs = hs0;
       while (!cueFits(AIR) && hs > .81) { hs -= .04; voy.style.setProperty('--hs', hs.toFixed(2)); }
-      if (!cueFits()) voy.style.setProperty('--hs', '1');
+      if (!cueFits()) voy.style.setProperty('--hs', hs0.toFixed(2));
     }
     if (pinned) voy.style.setProperty('--ishift', Math.max(0, Math.min(Math.round((small ? 120 : 70) * U), Math.round((yw - bh * .96 - GAPC - cueH - 12 - intro.offsetTop - intro.offsetHeight) * .3))) + 'px');
     cueLate = !cueFits();
