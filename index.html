@@ -123,7 +123,7 @@ html.hold,html.hold body,html.hold .nav,html.hold .voyage{touch-action:none;over
 .intro.off{opacity:0;transform:translateY(-1rem);pointer-events:none}
 .intro h1{font-size:calc(clamp(2.375rem,min(5.3vw,calc(var(--H)*.094)),5.25rem) * var(--hs,1));line-height:1.02;letter-spacing:-.03em}
 .intro h1>span{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
-.intro h1>span:nth-child(2){animation-delay:.08s}.intro h1>span:nth-child(3){animation-delay:.16s;color:var(--teal)}
+.intro h1>span:nth-child(2){animation-delay:.08s}.intro h1>span:nth-child(3){animation-delay:.16s}.intro h1 .ac{color:var(--teal)}
 @keyframes rise{from{opacity:0;transform:translateY(.875rem)}to{opacity:1;transform:none}}
 .intro .sub{font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.5;max-width:31em;margin:1.375rem 0 1.75rem;color:var(--muted)}
 .row{display:flex;gap:.75rem;flex-wrap:wrap}
@@ -267,7 +267,7 @@ footer img{display:block;height:1.375rem;width:auto}
   .motion:not(.asks) span{position:absolute;width:.0625rem;height:.0625rem;overflow:hidden;clip:rect(0 0 0 0)}
   .cue svg{width:.875rem;height:.875rem}
   .intro{top:clamp(1.125rem,4vh,2.5rem)}
-  .intro h1{font-size:min(calc((100vw - 2rem) / 9.4),calc(var(--H)*.08),2.875rem)}   /* "growth ambition into" stays on one line */
+  .intro h1{font-size:min(calc((100vw - 2rem) / 9.4),calc(var(--H)*.08),2.875rem)}   /* "into frontline action." stays on one line */
   .intro .sub{font-size:1rem;margin:1rem 0 1.25rem}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:.5rem}
   .tile.wide{grid-column:1/-1}
@@ -365,7 +365,7 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
       <div class="intro">
         <div class="wrap">
-          <h1><span>Turning board-level</span><span>growth ambition into</span><span>frontline action.</span></h1>
+          <h1><span>Turning board-level</span><span>growth ambition</span><span>into <span class="ac">frontline action.</span></span></h1>
           <p class="sub">For PE firms and business leaders whose growth target is ahead of their organization. I get on board with your team, find out what’s really holding growth back, and help fix it together, so your sales and marketing teams keep delivering after I leave.</p>
           <div class="row">
             <a class="btn p" href="#contact">Let’s talk</a>
