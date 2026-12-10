@@ -366,10 +366,9 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
       <div class="intro">
         <div class="wrap">
           <h1><span>Turning board-level</span><span>growth ambition into</span><span>frontline action.</span></h1>
-          <p class="sub">For PE firms and business leaders with a growth ambition. I get on board with your team, find out what’s really holding growth back, and help fix it together, so that your team levels up and scales after I leave.</p>
+          <p class="sub">For PE firms and business leaders with ambitious growth targets. I get on board with your team, find out what’s really holding growth back, and help fix it together, so that your frontline sales &amp; marketing teams level up and scale up.</p>
           <div class="row">
             <a class="btn p" href="#contact">Let’s talk</a>
-            <a class="btn o" href="#voyage" data-go="0">See how I help<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </div>
@@ -1111,10 +1110,12 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
     }
     // at the opening the boat lies in a trough of the wave. Where the scroll cue would not fit between the text and the mast,
     // the headline gives way a little; if that is not enough, the cue waits until the first stop
-    const cueFits = () => intro.offsetTop + intro.offsetHeight <= yw + A - bh * .96 - GAPC - cueH - 4;
+    // the headline also gives way to leave clear air between the button and the cue, so they never read as one stack (Alec, 10 Dec)
+    const cueFits = (gap = 4) => intro.offsetTop + intro.offsetHeight <= yw + A - bh * .96 - GAPC - cueH - gap;
+    const AIR = 40 * U;
     if (pinned && !small && !voy.classList.contains('tight')) {
       let hs = 1;
-      while (!cueFits() && hs > .81) { hs -= .04; voy.style.setProperty('--hs', hs.toFixed(2)); }
+      while (!cueFits(AIR) && hs > .81) { hs -= .04; voy.style.setProperty('--hs', hs.toFixed(2)); }
       if (!cueFits()) voy.style.setProperty('--hs', '1');
     }
     if (pinned) voy.style.setProperty('--ishift', Math.max(0, Math.min(Math.round((small ? 120 : 70) * U), Math.round((yw - bh * .96 - GAPC - cueH - 12 - intro.offsetTop - intro.offsetHeight) * .3))) + 'px');
